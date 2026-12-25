@@ -15,9 +15,10 @@ const LUX = (() => {
       const b = i.flip ? (u0, v0, u1, v1, ...r) => B0(w - u1, v0, w - u0, v1, ...r) : B0;
       b(.03, .03, w - .03, d - .03, .08, .3, 'boucle'); [[.1, .1], [w - .16, .1], [.1, d - .16], [w - .16, d - .16]].forEach(([u, v]) => b(u, v, u + .06, v + .06, 0, .08, 'black'));
       const m = i.corner > 1 ? i.corner : 2, s = i.corner ? (w - .17 - d) / m : (w - .18) / 3, e = i.corner ? [...Array.from({ length: m + 1 }, (_, k) => .17 + k * s), w] : [0, 1, 2, 3].map(k => .17 + k * s); for (let k = 0; k < e.length - 1; k++) { b(e[k], .2, e[k + 1] - .005, d, .29, .47, 'boucle'); b(e[k], .05, e[k + 1] - .005, .28, .4, .84, 'boucle'); }
-      b(0, 0, .17, d, .1, .62, 'boucle'); b(.24, .24, .66, .4, .48, .84, 'velvet'); b(.6, .28, .94, .42, .47, .76, 'cushion'); b(w - .5, .24, w - .08, .4, .48, .84, 'taupe');
+      b(0, 0, .17, d, .1, .62, 'boucle'); b(.24, .24, .66, .4, .48, .84, 'velvet'); b(.7, .27, 1.06, .41, .47, .78, 'cushion'); b(w - .5, .24, w - .08, .4, .48, .84, 'taupe');
     },
-    chaise(w, d, b, c, i) {
+    chaise(w, d, B0, c, i) {
+      const b = i.flip ? (u0, v0, u1, v1, ...r) => B0(w - u1, v0, w - u0, v1, ...r) : B0; // the corner can be at either end
       if (i.wing) { // second arm of the corner sofa: three seats, and the back carries on behind the corner seat
         b(.03, .03, w, d - .03, .08, .3, 'boucle'); [[.1, .1], [.1, d - .16]].forEach(([u, v]) => b(u, v, u + .06, v + .06, 0, .08, 'black')); const s = (w - .17) / 3; for (let k = 0; k < 3; k++) { b(.17 + k * s, .2, .165 + (k + 1) * s, d, .29, .47, 'boucle'); b(.17 + k * s, .05, .165 + (k + 1) * s, .28, .4, .8, 'boucle'); }
         b(w, .05, w + .7, .28, .4, .8, 'boucle'); b(0, 0, .17, d, .1, .62, 'boucle'); b(.24, .24, .66, .4, .48, .82, 'taupe'); b(w - .3, .26, w + .14, .42, .48, .82, 'velvet'); return;

@@ -225,7 +225,7 @@ function parts(i) {
     mat() { b(0, 0, w, d, 0, .025, 'slate', 1); }, mirrorwall() { b(0, 0, w, d, .1, 2.1, 'mirror', 1); },
     gymrack() { b(0, 0, w, d, 0, .02, 'black', 1); [[.1, .1], [w - .18, .1], [.1, .95], [w - .18, .95]].forEach(([u, v]) => b(u, v, u + .08, v + .08, 0, 2.2, 'black', 1)); b(-.2, .99, w + .2, 1.03, 1.1, 1.14, 'grey', 1); b(w / 2 - .15, .35, w / 2 + .15, d - .05, .35, .45, 'marsala', 1); },
     dumbbells() { b(0, 0, w, d, 0, .1, 'black', 1); [.35, .7].forEach(z => { b(0, 0, w, d - .05, z, z + .04, 'black', 1); for (let u = .08; u < w - .15; u += .24) b(u, .05, u + .13, d - .1, z + .04, z + .16, 'grey'); }); },
-    shelves() { const H0 = i.h || 2.2; for (let z = .1; z < H0 - .2; z += .6) { b(0, 0, w, d, z, z + .03, 'grey', 1); for (let u = .05; u < w - .4; u += .55) b(u, .05, u + .42, d - .05, z + .03, z + .36, u * 7 % 2 > 1 ? 'oak' : 'cream'); } for (let k = 0; k <= 3; k++) b(k * (w - .04) / 3, 0, k * (w - .04) / 3 + .04, d, 0, H0, 'black', 1); },
+    shelves() { const H0 = i.h || 2.2; for (let z = .1; z < H0 - .2; z += .6) { b(.005, .005, w - .005, d - .005, z, z + .03, 'grey', 1); for (let u = .05; u < w - .5; u += .55) b(u, .05, u + .42, d - .05, z + .03, z + .36, u * 7 % 2 > 1 ? 'oak' : 'cream'); } for (let k = 0; k <= 3; k++) b(k * (w - .04) / 3, 0, k * (w - .04) / 3 + .04, d, 0, H0, 'black', 1); },
     tank() { cy(w / 2, d / 2, w / 2, .05, 1.8, 'white'); }, screen() { b(0, 0, w, d, .55, 2.05, 'black', 1); b(.05, d, w - .05, d + .01, .6, 2.0, 'mirror'); },
     round() { cy(w / 2, d / 2, w / 2, .71, .76, c); cy(w / 2, d / 2, .06, 0, .71, 'black', 0); },
     desk() { b(0, 0, w, d, .7, .75, c, 1); b(.04, .06, .1, d - .06, 0, .7, c); b(w - .1, .06, w - .04, d - .06, 0, .7, c); b(w / 2 - .17, d / 2 - .1, w / 2 + .17, d / 2 + .12, .75, .77, 'grey', 1); },
@@ -325,7 +325,7 @@ function planSVG(key, H = HOUSE) {
   (F.notes || []).forEach(([x, y, v, a]) => text(X(x), Y(y), v, 'nt', a ? `transform="rotate(${a} ${X(x)} ${Y(y)})"` : ''));
   F.rooms.filter(r => r.n).forEach(r => {
     const x = X(r.at[0]), y = Y(r.at[1]), k = r.small ? 13 : 16, w = r.r[2] - r.r[0], d = r.r[3] - r.r[1], narrow = w < 1.35;
-    text(x, y, r.n, r.small ? 'nm s' : 'nm'); if (r.txt) { r.txt.forEach((v, n) => text(x, y + k * (n + 1), v, 'sz s')); return; } if (r.noArea) return;
+    text(x, y, r.sn || r.n, r.small ? 'nm s' : 'nm'); if (r.txt) { r.txt.forEach((v, n) => text(x, y + k * (n + 1), v, 'sz s')); return; } if (r.noArea) return;
     text(x, y + k, `${m2(w)} x ${m2(d)}`, 'sz' + (r.small ? ' s' : '')); text(x, y + 2 * k, `${(r.a || area(r.r)).toFixed(1)} m²`, 'sz' + (r.small ? ' s' : ''));
   });
   (F.marks || []).forEach(([x, a, b]) => { const e = x < 6 ? 'start' : x > 12.5 || x === 9.1 ? 'end' : 'middle'; o.push(`<text class="cn ht" x="${X(x) + (e === 'start' ? 5 : e === 'end' ? -5 : 0)}" y="${Y(a) - 7}" style="text-anchor:${e}">h ${m2(loftH(x))}</text>`); });

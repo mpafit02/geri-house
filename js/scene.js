@@ -134,7 +134,7 @@
           else { Q(M.mirror, .08, W0 - .08, .12, z - (H >= p.z1 ? .09 : 0), ...fc); B.group.add(L.done()); }
           if (H > p.z1 + .05) P(M.black, p.a - .08, p.b + W0 + .06, p.z1 + .03, p.z1 + .09, S < 0 ? t0 - .11 : t1, S < 0 ? t0 : t1 + .11);
         }
-        if (p.k === 'pocket') P(M.oak, p.a + .55, p.b, .01, Math.min(2.18, H), mid - .02, mid + .02);
+        if (p.k === 'pocket') P(M.oak, p.a + .55, p.b, .01, Math.min(Math.max(2.18, p.z1 - .02), H), mid - .02, mid + .02);
         if (p.k === 'door' || p.k === 'front') { // leaf, shown ajar inside
           const W0 = p.b - p.a, hg = p.hinge === 'a' ? p.a : p.b, q = p.side > 0 ? t1 : t0, e = q + p.side * W0, z = Math.min((p.z1 || 2.2) - .02, H);
           if (p.k === 'front') { // solid leaf, glass side panel and a glass arch above, in one black frame
@@ -464,7 +464,7 @@
   const Zf = { ground: 0, first: FFL, basement: 0, out: 0 };
 
   // ---- where you can walk: rooms, less walls and furniture. Doors, arches and gaps let you through
-  const BIG = new Set(['table', 'island', 'counter', 'tall', 'sideboard', 'vanity', 'ward', 'arm', 'coffee', 'tv', 'hallbench', 'sofa', 'chaise', 'fire360', 'firefront', 'stack', 'dresser', 'pouf', 'lampf', 'planter', 'sculpt', 'bed', 'side', 'library', 'desk', 'flue', 'cseats', 'pooltable', 'bar', 'treadmill', 'gymrack', 'dumbbells', 'shelves', 'tank', 'fire', 'firewall', 'tallwall', 'isle', 'dtable', 'otree', 'piano', 'rtable', 'cab', 'dress', 'disle', 'lounger', 'sauna', 'stove', 'stone', 'winewall', 'tasting', 'tallbox', 'round', 'tub', 'shower', 'shower2', 'display']);
+  const BIG = new Set(['table', 'island', 'counter', 'tall', 'sideboard', 'vanity', 'ward', 'arm', 'coffee', 'tv', 'hallbench', 'sofa', 'chaise', 'fire360', 'firefront', 'stack', 'dresser', 'pouf', 'lampf', 'planter', 'sculpt', 'bed', 'side', 'library', 'desk', 'flue', 'cseats', 'pooltable', 'bar', 'treadmill', 'gymrack', 'dumbbells', 'shelves', 'tank', 'fire', 'firewall', 'tallwall', 'isle', 'dtable', 'otree', 'piano', 'rtable', 'cab', 'dress', 'disle', 'lounger', 'dryrack', 'sauna', 'stove', 'stone', 'winewall', 'tasting', 'tallbox', 'round', 'tub', 'shower', 'shower2', 'display']);
   const NAV = new Map(), nav = (h, k) => {
     const id = vid(h) + k; if (NAV.has(id)) return NAV.get(id);
     const out = k === 'out', F = h[out ? 'ground' : k], zone = out ? (h.v4 ? h.out.zone : [[h.v3 ? -21.4 : -16.4, -13.4, 20.4, 19.4]]) : F.rooms.flatMap(rects), has = (x, y) => F.rooms.some(r => rects(r).some(a => inR(a, x, y, .02))), solid = [];
