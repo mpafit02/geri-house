@@ -33,9 +33,9 @@ const LUX = (() => {
     },
     coffee(w, d, b, c, i) { b(0, 0, w, d, .28, .34, i.c === 'marsala' ? 'walnut' : 'stonetop'); b(.12, .12, w - .12, d - .12, 0, .28, i.c === 'marsala' ? 'marble' : 'stonetop'); b(w * .2, d * .22, w * .55, d * .5, .34, .37, 'b1'); b(w * .23, d * .25, w * .52, d * .48, .37, .395, 'b6'); c(w * .72, d * .66, .07, .34, .46, 'brass'); },
     side(w, d, b, c) { b(0, 0, w, d, .1, .46, 'walnut'); b(-.01, -.01, w + .01, d + .01, .46, .485, 'marble'); b(.03, d, w - .03, d + .008, .275, .285, 'brass'); c(w / 2, d / 2, .05, .485, .6, 'brass'); c(w / 2, d / 2, .11, .6, .84, 'lamp'); },
-    island(w, d, b, c) {
+    island(w, d, b, c, i) {
       b(.06, .3, w - .06, d - .06, 0, .08, 'black'); b(.04, .26, w - .04, d - .015, .08, .87, 'walnut'); for (let u = .06; u < w - .08; u += .055) b(u, .23, u + .032, .265, .08, .87, 'oak'); b(0, 0, .05, d, 0, .93, 'marble'); b(w - .05, 0, w, d, 0, .93, 'marble'); b(0, 0, w, d, .87, .93, 'marble');
-      [.25, .5, .75].forEach(k => b(w * k - .003, d - .016, w * k + .003, d - .01, .1, .85, 'black')); [.22, .5, .78].forEach(k => { c(w * k, d / 2, .005, 2.02, 2.97, 'black'); c(w * k, d / 2, .11, 1.8, 2.02, 'brass'); c(w * k, d / 2, .095, 1.79, 1.8, 'led'); }); c(w * .62, d * .55, .16, .93, .99, 'clay'); [[.05, .02], [-.06, .03], [0, -.06]].forEach(([a, e]) => c(w * .62 + a, d * .55 + e, .045, .96, 1.04, 'terracotta'));
+      [.25, .5, .75].forEach(k => b(w * k - .003, d - .016, w * k + .003, d - .01, .1, .85, 'black')); [.22, .5, .78].forEach(k => { c(w * k, d / 2, .005, 2.02, i.top || 2.97, 'black'); c(w * k, d / 2, .11, 1.8, 2.02, 'brass'); c(w * k, d / 2, .095, 1.79, 1.8, 'led'); }); c(w * .62, d * .55, .16, .93, .99, 'clay'); [[.05, .02], [-.06, .03], [0, -.06]].forEach(([a, e]) => c(w * .62 + a, d * .55 + e, .045, .96, 1.04, 'terracotta'));
     },
     counter(w, d, b, c, i) {
       if (i.duo) { // washing machine and dryer side by side, one worktop over both; the round doors are added in the scene

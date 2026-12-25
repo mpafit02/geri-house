@@ -66,6 +66,8 @@ const HOUSE_ALT3 = (() => {
       items: roof.items.filter(i => i.t !== 'flue').concat({ t: 'stack', x0: -.55, y0: .95, x1: 0, y1: 2.3, f: 'e', h: .8 }), notes: roof.notes.filter(n => n[2] !== 'Chimney').concat([[-.95, 1.62, 'Chimney', -90]]), box: [-2, 9.6, 0, 12.6],
       dims: roof.dims.filter(d => d[0] !== 3.9 && d[0] !== 3.66), chains: { bottom: [[0, 5.6]], left: [[2.9, 7.05, 9.4, 11.2], [2.9, 11.2]] },
     },
+    // surround sound 5.1.2: [name, x, y, height, kind]. Kinds: col = slim column at the TV, in = inside the TV unit, ceil = in the ceiling
+    sound: { room: [-.4, 6.6, -.5, 7.9], ear: [4.25, 3.6, 1.05], rack: [.55, 3.35], z: 2.95, list: [['Front left', .37, 2.52, 1.2, 'col'], ['Centre', .62, 3.81, .4, 'in'], ['Front right', .37, 5.1, 1.2, 'col'], ['Subwoofer', .55, 4.42, .2, 'sub'], ['Side left', 5.05, 1.75, 2.95, 'ceil'], ['Side right', 5.05, 5.45, 2.95, 'ceil'], ['Height left', 2.4, 2.5, 2.95, 'ceil'], ['Height right', 2.4, 5.1, 2.95, 'ceil']] },
     // light strips: what they do, where they run, height above that floor. The 3D view, the lighting plan and the cost all read this list
     leds: {
       ground: [
@@ -91,11 +93,24 @@ const ledLen = l => Math.hypot(l.p[2] - l.p[0], l.p[3] - l.p[1]);
 // ceiling spots: an even grid in every room, about 1.7 m apart
 const spotGrid = a => { const w = a[2] - a[0], d = a[3] - a[1], nx = Math.max(1, Math.round(w / 1.7)), ny = Math.max(1, Math.round(d / 1.7)); return { nx, ny, dx: w / nx, dy: d / ny, at: Array.from({ length: nx * ny }, (_, i) => [a[0] + (i % nx + .5) * w / nx, a[1] + (Math.floor(i / nx) + .5) * d / ny]) }; };
 const litRooms = F => F.rooms.filter(r => !r.open && !/porch|veranda|Lift/i.test(r.n || ''));
+// speaker cable: from the receiver in the TV unit, up the wall, across the ceiling, plus 1 m to connect
+const soundRun = (H, s) => { const [rx, ry] = H.sound.rack, d = Math.abs(s[1] - rx) + Math.abs(s[2] - ry); return s[4] === 'ceil' ? H.sound.z - .3 + d + 1 : d + s[3] + 1; };
+function soundSVG(H) { // living room with speakers, listening seat and cable routes
+  const F = H.ground, Q = H.sound, [ex, ey] = Q.ear, [rx, ry] = Q.rack, [X0, X1, Y0, Y1] = Q.room;
+  const after = ({ X, Y, o, text }) => {
+    Q.list.forEach(s => { if (s[4] === 'ceil' || s[4] === 'wall') o.push(`<path class="cable" d="M${X(rx)} ${Y(ry)}H${X(s[1])}V${Y(s[2])}"/>`); }); o.push(`<circle class="ear" cx="${X(ex)}" cy="${Y(ey)}" r="9"/>`);
+    Q.list.forEach(s => { o.push(`<line class="aim" x1="${X(s[1])}" y1="${Y(s[2])}" x2="${X(ex)}" y2="${Y(ey)}"/>`); });
+    Q.list.forEach(([n, x, y, z, k]) => { const cx = X(x), cy = Y(y); o.push(k === 'ceil' ? `<circle class="spk c" cx="${cx}" cy="${cy}" r="9"/>` : k === 'sub' ? `<rect class="spk" x="${cx - 12}" y="${cy - 12}" width="24" height="24"/>` : `<rect class="spk" x="${cx - 5}" y="${cy - 9}" width="10" height="18"/>`); const right = x > ex + 2.5 || k === 'ceil', e = right && x < ex + 2.5 ? 'start' : x > ex ? 'end' : 'start'; text(cx + (e === 'end' ? -14 : 14), cy - 4, n, 'spn', `style="text-anchor:${e}"`); text(cx + (e === 'end' ? -14 : 14), cy + 9, 'height ' + m2(z), 'sps', `style="text-anchor:${e}"`); });
+    text(X(ex) , Y(ey) + 22, 'Main seat', 'spn');
+  };
+  const keep = F.items.filter(i => ['sofa', 'chaise', 'tv', 'firefront', 'coffee', 'rug', 'arm', 'stack', 'hallbench', 'table', 'chair', 'island'].includes(i.t));
+  return planSVG('ground', { ...H, ground: { ...F, title: 'Surround sound', detail: 1, box: Q.room, base: { bottom: Y0 + .4, top: Y1, left: X0 + .3, right: X1 }, items: keep, rooms: F.rooms.map(r => ({ ...r, n: '' })), dims: [], notes: [], over: [], gone: [], chains: { bottom: [], left: [] }, draw: 0, after } }).replace('class="plan"', 'class="plan sound"').replace('Surround sound plan with dimensions', 'Plan of the living room with speaker places');
+}
 function lightSVG(k, H) { // lighting plan: the floor plan without distances, with spots and strips on top
   const F = H[k], L = [...H.leds[k], ...(k === 'first' ? H.leds.terrace : H.leds.out.filter(l => l.k !== 'pool' && l.p[0] > -1))], T = H.stair;
   const after = ({ X, Y, o, text, S }) => {
     litRooms(F).forEach(r => (r.fr || [r.r]).forEach(a => spotGrid(a).at.forEach(([x, y]) => o.push(`<circle class="spot" cx="${X(x)}" cy="${Y(y)}" r="5"/>`))));
-    if (k === 'ground') for (let j = 0; j < 8; j++) [[T.x0 + j * T.going, T.y0, T.y1], [T.xl - j * T.going, T.y2, T.y3]].forEach(([x, a, b]) => o.push(`<line class="led low" x1="${X(x)}" y1="${Y(a)}" x2="${X(x)}" y2="${Y(b)}"/>`));
+    if (k === 'ground') for (let j = 0; j < (T.led || 8); j++) [[T.x0 + j * T.going, T.y0, T.y1], [T.xl - j * T.going, T.y2, T.y3]].forEach(([x, a, b]) => o.push(`<line class="led low" x1="${X(x)}" y1="${Y(a)}" x2="${X(x)}" y2="${Y(b)}"/>`));
     L.forEach(l => { o.push(`<line class="led ${l.k}" x1="${X(l.p[0])}" y1="${Y(l.p[1])}" x2="${X(l.p[2])}" y2="${Y(l.p[3])}"/>`); });
     const seen = new Set(); L.forEach(l => { const n = ledLen(l), hz = l.p[1] === l.p[3], id = l.n + hz; if (n < 1 || seen.has(id)) return; seen.add(id); const q = /porch/i.test(l.n) ? .16 : l.k === 'cove' ? .5 : hz ? .5 : .74, x = X(l.p[0] + (l.p[2] - l.p[0]) * q), y = Y(l.p[1] + (l.p[3] - l.p[1]) * q); hz ? text(x, y - 5, m2(n), 'ln') : text(x - 5, y, m2(n), 'ln', `transform="rotate(-90 ${x - 5} ${y})"`); });
   };

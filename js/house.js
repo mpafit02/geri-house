@@ -197,7 +197,7 @@ function parts(i) {
       b(-.02, d * .45, w + .02, d + .01, .2, .59, c, 1);
     },
     sofa() { const e = i.flip ? w - .16 : 0; b(0, 0, w, d, .14, .42, 'cream', 1); b(0, 0, w, .24, .14, .8, 'cream', 1); b(e, .24, e + .16, d, .14, .58, 'cream', 1); if (i.corner) { const m = Math.max(2, i.corner), s = (w - .16 - d) / m; [...Array.from({ length: m }, (_, k) => [k * s, (k + 1) * s]), [m * s, w - .16 - .24]].forEach(([p, q]) => i.flip ? b(w - .16 - q + .01, .24, w - .16 - p - .01, d, .42, .5, 'white', 1) : b(.16 + p + .01, .24, .16 + q - .01, d, .42, .5, 'white', 1)); } else for (let k = 0; k < 3; k++) { const s = (w - .2) / 3; b(.18 + k * s, .24, .16 + (k + 1) * s, d, .42, .5, 'white', 1); } b(.3, .26, .8, .42, .5, .82, 'lilac'); b(w - .8, .26, w - .3, .42, .5, .82, 'lilac'); },
-    chaise() { b(0, 0, w, d, .14, .42, 'cream', 1); if (!i.wing) return b(0, 0, w, d, .42, .48, 'cream', 1); b(0, 0, w + .74, .24, .14, .8, 'cream', 1); b(0, .24, .16, d, .14, .58, 'cream', 1); for (let k = 0; k < 3; k++) { const s = (w - .16) / 3; b(.17 + k * s, .24, .15 + (k + 1) * s, d, .42, .5, 'white', 1); } },
+    chaise() { b(0, 0, w, d, .14, .42, 'cream', 1); if (!i.wing) return b(0, 0, w, d, .42, .48, 'cream', 1); if (i.flip) { b(-.74, 0, w, .24, .14, .8, 'cream', 1); b(w - .16, .24, w, d, .14, .58, 'cream', 1); for (let k = 0; k < 3; k++) { const s = (w - .16) / 3; b(.01 + k * s, .24, (k + 1) * s - .01, d, .42, .5, 'white', 1); } return; } b(0, 0, w + .74, .24, .14, .8, 'cream', 1); b(0, .24, .16, d, .14, .58, 'cream', 1); for (let k = 0; k < 3; k++) { const s = (w - .16) / 3; b(.17 + k * s, .24, .15 + (k + 1) * s, d, .42, .5, 'white', 1); } },
     arm() { b(0, 0, w, d, .12, .4, c, 1); b(0, 0, w, .14, .12, .78, c, 1); b(0, .14, .1, d, .12, .58, c, 1); b(w - .1, .14, w, d, .12, .58, c, 1); },
     chair() { b(0, .02, w, d, .43, .48, c, 1); b(0, 0, w, .05, .48, .82, c, 1); legs(.43, 'black', .035); },
     table() { b(0, 0, w, d, .71, .76, c, 1); b(w * .22, d * .25, w * .3, d * .75, 0, .71, c); b(w * .7, d * .25, w * .78, d * .75, 0, .71, c); cy(w / 2, d / 2, .12, .76, 1.05, 'concrete'); cy(w / 2, d / 2, .2, 1.05, 1.4, 'leaf', 0); },
@@ -266,7 +266,7 @@ const span = (i, p) => { const [a, b] = place(i, p[0], p[1]), [c, d] = place(i, 
 /* ---------- plan drawing ---------- */
 const S = 60, r1 = n => +n.toFixed(1), m2 = n => n.toFixed(2);
 function planSVG(key, H = HOUSE) {
-  const S = H.v4 ? 44 : 60, F = H[key], first = key === 'first' && !H.v4, [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v4 ? 'e' : H.v5 ? 'f' : H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
+  const S = H.v6 ? 54 : H.v4 ? 44 : 60, F = H[key], first = key === 'first' && !H.v4, [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v6 ? 'g' : H.v4 ? 'e' : H.v5 ? 'f' : H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
   const X = x => r1((x - X0) * S), Y = y => r1((Y1 - y) * S), o = [];
   const rect = (a, cls, ex = '') => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * S)}" height="${r1((a[3] - a[1]) * S)}" ${ex}/>`);
   const line = (a, b, c, d, cls) => o.push(`<line class="${cls}" x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}"/>`);
@@ -302,6 +302,7 @@ function planSVG(key, H = HOUSE) {
       const m0 = h ? w.y0 : w.x0, m1 = h ? w.y1 : w.x1, mid = (m0 + m1) / 2, L = (a, b, q, cls) => h ? line(a, q, b, q, cls) : line(q, a, q, b, cls);
       if (p.k === 'win' || p.k === 'slide' || p.k === 'glassdoor') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); if (p.k === 'slide') { const M = (p.a + p.b) / 2; L(p.a, M + .06, mid - .04, 'gl'); L(M - .06, p.b, mid + .04, 'gl'); } else L(p.a, p.b, mid, 'gl'); }
       if (p.k === 'gslide') { const q = (p.b - p.a) * .28, w = (p.b - p.a) / 2; L(p.a, p.b, m0, 'th dash'); L(p.a, p.b, m1, 'th dash'); L(p.a - w + q, p.a + q, mid, 'gl'); L(p.b - q, p.b + w - q, mid, 'gl'); }
+      if (p.k === 'mslide') { const W0 = p.b - p.a + .12, q = p.side < 0 ? m0 - .07 : m1 + .07, a = p.b + .02; L(p.a, p.b, m0, 'th dash'); L(p.a, p.b, m1, 'th dash'); L(a, a + W0, q, 'mleaf'); L(p.a, a, q, 'th dash'); }
       if (p.k === 'pocket') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); L(p.a + .3, p.b, mid, 'leaf'); }
       if (p.k === 'arch' || p.k === 'gap') { L(p.a, p.b, m0, 'th dash'); L(p.a, p.b, m1, 'th dash'); }
       if (p.k === 'pivot') { const q = p.a + .45; line(q, m0 - .1, q + 1.1, m1 + 1.15, 'leaf'); L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); }
@@ -335,8 +336,8 @@ function planSVG(key, H = HOUSE) {
   hor(C.bottom, base.bottom, 1); if (C.top) hor(C.top, base.top, -1); ver(C.left, xl, -1); if (C.right) ver(C.right, base.right, 1);
   // scale bar and side names
   const by = (Y1 - Y0) * S - 8, bx = X(xl); for (let k = 0; k < 5; k++) o.push(`<rect class="${k % 2 ? 'b0' : 'b1'}" x="${bx + k * S}" y="${by - 6}" width="${S}" height="6"/>`);
-  text(bx + 5 * S + 6, by, '5 m', 'dn', 'text-anchor="start"'); if (!F.detail) text(X(H.v4 ? 29 : 12.2), by, 'Pool side', 'side');
-  if (!F.detail) text(X(H.v4 ? 29 : 11.6), 16, H.v4 ? 'Front court' : 'Rear', 'side');
+  text(bx + 5 * S + 6, by, '5 m', 'dn', 'text-anchor="start"'); if (!F.detail) text(X(H.sideX || (H.v4 ? 29 : 12.2)), by, 'Pool side', 'side');
+  if (!F.detail) text(X(H.sideX || (H.v4 ? 29 : 11.6)), 16, H.rear || (H.v4 ? 'Front court' : 'Rear'), 'side');
   return `<svg class="plan" viewBox="0 0 ${r1((X1 - X0) * S)} ${r1((Y1 - Y0) * S)}" role="img" aria-label="${F.title} plan with dimensions"><defs><marker id="ar${uid}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ah"/></marker></defs>${o.join('').replaceAll('class="arr"', `class="arr" marker-end="url(#ar${uid})"`)}</svg>`;
 }
 // outdoor kitchen at a larger size, the same in versions A, B and C
@@ -349,7 +350,7 @@ const BBQ = {
   chains: { bottom: [[15.6, 16.65, 17.45, 18.52, 19.4], [15.6, 19.4]], left: [], right: [[-7.2, -5.85, -4.45, -2.6, -1.35, -.93], [-7.2, -2.6]] },
 };
 function siteSVG(H = HOUSE) {
-  if (H.v4) return siteD(H);
+  if (H.v6) return siteF(H); if (H.v4) return siteD(H);
   const alt = H.alt, Z = H.site, s = 26, [X0, Y0, X1, Y1] = Z.plot, X = x => r1((x - X0) * s), Y = y => r1((Y1 - y) * s), o = [];
   const rect = (a, cls) => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * s)}" height="${r1((a[3] - a[1]) * s)}"/>`), t = (x, y, v, c = 'nm s', e = '') => o.push(`<text class="${c}" x="${X(x)}" y="${Y(y)}" ${e}>${v}</text>`);
   rect(Z.plot, 'lawn'); rect(Z.deck, 'deck'); rect([-2, 2.9, 0, 12.5], 'deck'); rect([-2, 11.2, 5.6, 14.2], 'deck'); rect([5.6, 13.48, 13, 14.2], 'deck'); rect(Z.pool, 'water');
