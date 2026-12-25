@@ -61,3 +61,11 @@
 .led.low{stroke-width:3.5}
 .spot{fill:var(--bg);stroke:var(--ink);stroke-width:1.8}
 .plan .ln{font-size:11px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+
+.mleaf{stroke:#2f8fb0;stroke-width:4;fill:none}
+.cable{stroke:#c98a00;stroke-width:2;stroke-dasharray:6 4;fill:none}
+.aim{stroke:var(--mute,#66716f);stroke-width:1;stroke-dasharray:2 4;fill:none}
+.ear{fill:#b3472f;stroke:#fff;stroke-width:2}
+.spk{fill:#172322;stroke:#fff;stroke-width:1.5}.spk.c{fill:#0f6f86}
+.spn{font:600 11.5px "Hanken Grotesk",sans-serif;fill:#172322;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.sps{font:500 10.5px "Hanken Grotesk",sans-serif;fill:#4c5957;paint-order:stroke;stroke:#fff;stroke-width:3.5px}
