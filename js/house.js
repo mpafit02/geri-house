@@ -186,7 +186,7 @@ const area = r => (r[2] - r[0]) * (r[3] - r[1]);
 function parts(i) {
   const flip = i.f === 'e' || i.f === 'w', w = flip ? i.y1 - i.y0 : i.x1 - i.x0, d = flip ? i.x1 - i.x0 : i.y1 - i.y0, c = i.c, P = [];
   const b = (...a) => P.push(a), cy = (u, v, r, z0, z1, m, plan = 1) => P.push({ c: [u, v, r], z: [z0, z1], m, plan });
-  if (typeof PARTS_D === 'object' && PARTS_D[i.t]) { PARTS_D[i.t](w, d, b, cy, i); return P; }
+  if (typeof PARTS_D === 'object' && PARTS_D[i.t]) { PARTS_D[i.t](w, d, b, cy, i, (u, v, r, z, m) => P.push({ c: [u, v, r], z: [z - r, z + r], m, ball: 1 })); return P; }
   const legs = (z, m, s = .05) => [[.02, .02], [w - .02 - s, .02], [.02, d - .02 - s], [w - .02 - s, d - .02 - s]].forEach(([u, v]) => b(u, v, u + s, v + s, 0, z, m));
   ({
     bed() {
@@ -313,10 +313,11 @@ function planSVG(key, H = HOUSE) {
       }
     });
   });
+  if (F.after) F.after({ X, Y, o, text, S });
   // clearances
   F.dims.forEach(([a, b, c, d, fl]) => {
     const L = Math.hypot(c - a, d - b); line(a, b, c, d, 'cl'); const mx = (X(a) + X(c)) / 2, my = (Y(b) + Y(d)) / 2;
-    if (fl === 'R') text(mx + 4, my + 4, m2(L), 'cn', 'text-anchor="start"'); else text(mx, my - 5, m2(L), 'cn');
+    if (fl === 'L') text(mx - 5, my, m2(L), 'cn', `transform="rotate(-90 ${mx - 5} ${my})"`); else if (fl === 'R') text(mx + 4, my + 4, m2(L), 'cn', 'text-anchor="start"'); else text(mx, my - 5, m2(L), 'cn');
   });
   // room names
   (F.notes || []).forEach(([x, y, v, a]) => text(X(x), Y(y), v, 'nt', a ? `transform="rotate(${a} ${X(x)} ${Y(y)})"` : ''));
@@ -333,20 +334,29 @@ function planSVG(key, H = HOUSE) {
   hor(C.bottom, base.bottom, 1); if (C.top) hor(C.top, base.top, -1); ver(C.left, xl, -1); if (C.right) ver(C.right, base.right, 1);
   // scale bar and side names
   const by = (Y1 - Y0) * S - 8, bx = X(xl); for (let k = 0; k < 5; k++) o.push(`<rect class="${k % 2 ? 'b0' : 'b1'}" x="${bx + k * S}" y="${by - 6}" width="${S}" height="6"/>`);
-  text(bx + 5 * S + 6, by, '5 m', 'dn', 'text-anchor="start"'); text(X(H.v4 ? 29 : 12.2), by, 'Pool side', 'side');
-  text(X(H.v4 ? 29 : 11.6), 16, H.v4 ? 'Front court' : 'Rear', 'side');
+  text(bx + 5 * S + 6, by, '5 m', 'dn', 'text-anchor="start"'); if (!F.detail) text(X(H.v4 ? 29 : 12.2), by, 'Pool side', 'side');
+  if (!F.detail) text(X(H.v4 ? 29 : 11.6), 16, H.v4 ? 'Front court' : 'Rear', 'side');
   return `<svg class="plan" viewBox="0 0 ${r1((X1 - X0) * S)} ${r1((Y1 - Y0) * S)}" role="img" aria-label="${F.title} plan with dimensions"><defs><marker id="ar${uid}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ah"/></marker></defs>${o.join('').replaceAll('class="arr"', `class="arr" marker-end="url(#ar${uid})"`)}</svg>`;
 }
+// outdoor kitchen at a larger size, the same in versions A, B and C
+const BBQ = {
+  title: 'Outdoor kitchen', detail: 1, draw: o => { o.rect([11.7, -8.9, 13.3, 0], 'deck'); o.rect([11.7, -7.4, 13.3, -3.4], 'water'); o.text(o.X(12.5), o.Y(-5.4), 'Pool', 'nm'); }, box: [11.7, 21.4, -9.1, .7], base: { bottom: -7.35, top: 0, left: 15.6, right: 19.4 }, under: [[13.3, -8.9, 19.6, 0]],
+  rooms: [{ n: 'Outdoor kitchen', r: [15.6, -7.2, 19.4, -2.6], f: 'wood', at: [13.8, -1.35], noArea: 1 }], walls: [{ x0: 19.15, y0: -7.2, x1: 19.4, y1: -2.6, ops: [] }, ...[-7.1, -4.9, -2.85].map(y => ({ x0: 15.7, y0: y, x1: 15.85, y1: y + .15, ops: [] }))],
+  items: [{ t: 'bbqbar', x0: 16.65, y0: -6.75, x1: 17.45, y1: -3.05, f: 'w' }, { t: 'bbqtop', x0: 18.52, y0: -6.9, x1: 19.15, y1: -2.9, f: 'w' }, { t: 'bbqgas', x0: 18.51, y0: -5.85, x1: 19.13, y1: -4.45, f: 'w' }, { t: 'bbqegg', x0: 18.46, y0: -4.095, x1: 19.15, y1: -3.405, f: 'w' }, { t: 'bbqfou', x0: 17.5, y0: -1.35, x1: 18.8, y1: -.93, f: 's' }],
+  notes: [[17.05, -4.9, 'Bar, 4 stools', -90], [18.83, -5.15, 'Gas grill', -90], [18.83, -3.72, 'Egg'], [18.83, -6.4, 'Sink', -90], [18.15, -.72, 'Charcoal foukou'], [13.8, -1.75, 'Roof 3.8 x 4.6 m'], [13.8, -2.0, 'Bar and worktop 0.90 m high'], [13.8, -2.25, 'Hood over gas grill and egg'], [13.8, -2.5, 'Gas bottle under the sink']],
+  dims: [[17.45, -5.2, 18.52, -5.2], [18.4, -4.45, 18.4, -4.06, 'R'], [18.4, -3.44, 18.4, -2.9, 'R'], [18.6, -2.45, 18.6, -1.35, 'R'], [17.5, -.5, 18.8, -.5], [18.8, -1.14, 19.6, -1.14], [13.3, -5.2, 15.6, -5.2], [15.85, -3.6, 16.65, -3.6], [17.0, -.93, 17.0, -.0, 'R']],
+  chains: { bottom: [[15.6, 16.65, 17.45, 18.52, 19.4], [15.6, 19.4]], left: [], right: [[-7.2, -5.85, -4.45, -2.6, -1.35, -.93], [-7.2, -2.6]] },
+};
 function siteSVG(H = HOUSE) {
   if (H.v4) return siteD(H);
   const alt = H.alt, Z = H.site, s = 26, [X0, Y0, X1, Y1] = Z.plot, X = x => r1((x - X0) * s), Y = y => r1((Y1 - y) * s), o = [];
   const rect = (a, cls) => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * s)}" height="${r1((a[3] - a[1]) * s)}"/>`), t = (x, y, v, c = 'nm s', e = '') => o.push(`<text class="${c}" x="${X(x)}" y="${Y(y)}" ${e}>${v}</text>`);
   rect(Z.plot, 'lawn'); rect(Z.deck, 'deck'); rect([-2, 2.9, 0, 12.5], 'deck'); rect([-2, 11.2, 5.6, 14.2], 'deck'); rect([5.6, 13.48, 13, 14.2], 'deck'); rect(Z.pool, 'water');
   if (alt && !H.v3) { rect([0, 13.48, 13, 16.98], 'flat'); t(9.3, 15.7, 'Roof terrace'); t(2.8, 15.4, 'Flat roof'); if (H.basement) rect([1.4, 12.55, 4.4, 13.25], 'water'), o.push(`<rect class="bsm" x="${X(0)}" y="${Y(16.98)}" width="${16 * s}" height="${r1(3.5 * s)}"/>`); }
-  rect([0, 2.9, 5.6, 11.2], 'flat'); rect([3.9, 9.4, 5.6, 11.9], alt ? 'tiles dk' : 'tiles'); rect([GX0 - .55, -.6, GX1 + .55, LEN + .5], alt ? 'tiles dk' : 'tiles'); if (alt) { rect([0, 2.9, 5.6, 9.4], 'flat'); rect([.35, 7.1, 4.1, 9.1], 'tankz'); rect([3.42, 7.15, 3.9, 7.65], 'chim'); [[1.15, 8.35, .55], [2.45, 8.35, .55], [3.5, 8.67, .32]].forEach(([x, y, r]) => o.push(`<circle class="fu" cx="${X(x)}" cy="${Y(y)}" r="${r1(r * s)}"/>`)); t(-1.0, 9.2, 'Water tanks', 'nm s', 'style="text-anchor:end"'); o.push(`<path class="dm" d="M${X(-.9)} ${Y(9.05) - 4}L${X(.6)} ${Y(8.6)}"/>`); } rect(Z.pav, alt ? 'tiles dk' : 'tiles'); rect(Z.carport, 'flat');
+  rect([0, 2.9, 5.6, 11.2], 'flat'); rect([3.9, 9.4, 5.6, 11.9], alt ? 'tiles dk' : 'tiles'); rect([GX0 - .55, -.6, GX1 + .55, LEN + .5], alt ? 'tiles dk' : 'tiles'); if (alt) { rect([0, 2.9, 5.6, 9.4], 'flat'); rect([.35, 7.1, 4.1, 9.1], 'tankz'); rect(H.v3 ? [-.55, .95, 0, 2.3] : [3.42, 7.15, 3.9, 7.65], 'chim'); [[1.15, 8.35, .55], [2.45, 8.35, .55], [3.5, 8.67, .32]].forEach(([x, y, r]) => o.push(`<circle class="fu" cx="${X(x)}" cy="${Y(y)}" r="${r1(r * s)}"/>`)); t(-1.0, 9.2, 'Water tanks', 'nm s', 'style="text-anchor:end"'); o.push(`<path class="dm" d="M${X(-.9)} ${Y(9.05) - 4}L${X(.6)} ${Y(8.6)}"/>`); } rect(Z.pav, alt ? 'tiles dk' : 'tiles'); rect(H.v3 ? Z.garage : Z.carport, 'flat'); if (H.v3) { rect([Z.plot[0], Z.drive[1], Z.garage[0], Z.drive[3]], 'deck'); rect([Z.garage[0], 12.25, Z.garage[0] + .3, 17.25], 'water'); rect([Z.garage[2] - .3, 12.75, Z.garage[2], 13.65], 'water'); }
   if (H.v3) { rect([0, H.front, 5.6, 2.9], 'flat'); t(2.75, 1.55, 'Master terrace'); }
   o.push(`<path class="ridge" d="M${X(9.3)} ${Y(-.6)}V${Y(LEN + .5)}"/>`); rect([6.5, 5.3, 7.3, 6.2], 'water'); if (alt) { PV.forEach(p => rect(p, 'pv')); t(8.27, 2.9, '11 solar panels', 'nm s pvt', `transform="rotate(-90 ${X(8.27)} ${Y(2.9)})"`); t(10.35, 2.9, '11 solar panels', 'nm s pvt', `transform="rotate(-90 ${X(10.35)} ${Y(2.9)})"`); }
-  t(9.3, -5.5, 'Pool 8.0 x 4.0'); t(17.5, -4.9, 'Outdoor kitchen'); t(17.5, -5.7, '3.8 x 4.6', 'sz s'); t(-10.8, 15, 'Carport, 2 cars'); t(-10.8, 14.2, '6.4 x 6.5', 'sz s'); t(2.7, 6.5, 'Flat roof'); t(alt ? 12.35 : 7.4, 9.5, 'Tiled pitch'); t(-8, -9, 'Lawn');
+  t(9.3, -5.5, 'Pool 8.0 x 4.0'); if (alt) { rect([18.51, -5.85, 19.13, -4.45], 'fu'); o.push(`<circle class="fu" cx="${X(18.8)}" cy="${Y(-3.75)}" r="${r1(.31 * s)}"/>`); rect([17.5, -1.35, 18.8, -.93], 'fu'); t(18.15, -1.95, 'Foukou'); } t(17.5, -6.4, 'Outdoor kitchen'); t(17.0, -5.3, '3.8 x 4.6', 'sz s'); if (H.v3) { t(-11.1, 15.6, 'Garage, 2 cars'); t(-11.1, 14.8, '7.0 x 6.5', 'sz s'); t(-12.6, 13.6, 'Car door 5.00', 'nm s'); t(-9.35, 12.0, 'Side door 0.90', 'nm s'); } else { t(-10.8, 15, 'Carport, 2 cars'); t(-10.8, 14.2, '6.4 x 6.5', 'sz s'); } t(2.7, 6.5, 'Flat roof'); t(alt ? 12.35 : 7.4, 9.5, 'Tiled pitch'); t(-8, -9, 'Lawn');
   const dim = (a, b, c, d, side) => { o.push(`<line class="cl" x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}"/>`); const v = m2(Math.hypot(c - a, d - b)); a === c ? o.push(`<text class="cn" text-anchor="start" x="${X(a) + 4}" y="${(Y(b) + Y(d)) / 2 + 4}">${v}</text>`) : o.push(`<text class="cn" x="${(X(a) + X(c)) / 2}" y="${Y(b) - 5}">${v}</text>`); };
   dim(11.5, -3.4, 11.5, 0); dim(13.3, -5.5, 15.6, -5.5); dim(-7.6, 12.2, 0, 12.2 - 0); dim(7, -8.9, 7, -7.4); if (H.v3) { dim(8, LEN + .5, 8, 19.8); dim(GX1 + .55, 11, 20.8, 11); } else if (alt) { dim(8, 16.98, 8, 19.8); dim(13, 15, 20.8, 15); }
   t(9.3, -13.2, 'Pool side', 'side');
