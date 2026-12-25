@@ -194,7 +194,7 @@ function parts(i) {
       const n = i.single ? 1 : 2, pw = (w - .2) / n; for (let k = 0; k < n; k++) b(.1 + k * pw + .03, head + .08, .1 + (k + 1) * pw - .03, head + .48, .55, .69, 'white', 1);
       b(-.02, d * .45, w + .02, d + .01, .2, .59, c, 1);
     },
-    sofa() { const e = i.flip ? w - .16 : 0; b(0, 0, w, d, .14, .42, 'cream', 1); b(0, 0, w, .24, .14, .8, 'cream', 1); b(e, .24, e + .16, d, .14, .58, 'cream', 1); if (i.corner) { const s = (w - .16 - d) / 2; [[0, s], [s, 2 * s], [2 * s, w - .16 - .24]].forEach(([p, q]) => b(w - .16 - q + .01, .24, w - .16 - p - .01, d, .42, .5, 'white', 1)); } else for (let k = 0; k < 3; k++) { const s = (w - .2) / 3; b(.18 + k * s, .24, .16 + (k + 1) * s, d, .42, .5, 'white', 1); } b(.3, .26, .8, .42, .5, .82, 'lilac'); b(w - .8, .26, w - .3, .42, .5, .82, 'lilac'); },
+    sofa() { const e = i.flip ? w - .16 : 0; b(0, 0, w, d, .14, .42, 'cream', 1); b(0, 0, w, .24, .14, .8, 'cream', 1); b(e, .24, e + .16, d, .14, .58, 'cream', 1); if (i.corner) { const m = Math.max(2, i.corner), s = (w - .16 - d) / m; [...Array.from({ length: m }, (_, k) => [k * s, (k + 1) * s]), [m * s, w - .16 - .24]].forEach(([p, q]) => i.flip ? b(w - .16 - q + .01, .24, w - .16 - p - .01, d, .42, .5, 'white', 1) : b(.16 + p + .01, .24, .16 + q - .01, d, .42, .5, 'white', 1)); } else for (let k = 0; k < 3; k++) { const s = (w - .2) / 3; b(.18 + k * s, .24, .16 + (k + 1) * s, d, .42, .5, 'white', 1); } b(.3, .26, .8, .42, .5, .82, 'lilac'); b(w - .8, .26, w - .3, .42, .5, .82, 'lilac'); },
     chaise() { b(0, 0, w, d, .14, .42, 'cream', 1); if (!i.wing) return b(0, 0, w, d, .42, .48, 'cream', 1); b(0, 0, w + .74, .24, .14, .8, 'cream', 1); b(0, .24, .16, d, .14, .58, 'cream', 1); for (let k = 0; k < 3; k++) { const s = (w - .16) / 3; b(.17 + k * s, .24, .15 + (k + 1) * s, d, .42, .5, 'white', 1); } },
     arm() { b(0, 0, w, d, .12, .4, c, 1); b(0, 0, w, .14, .12, .78, c, 1); b(0, .14, .1, d, .12, .58, c, 1); b(w - .1, .14, w, d, .12, .58, c, 1); },
     chair() { b(0, .02, w, d, .43, .48, c, 1); b(0, 0, w, .05, .48, .82, c, 1); legs(.43, 'black', .035); },
@@ -223,7 +223,7 @@ function parts(i) {
     mat() { b(0, 0, w, d, 0, .025, 'slate', 1); }, mirrorwall() { b(0, 0, w, d, .1, 2.1, 'mirror', 1); },
     gymrack() { b(0, 0, w, d, 0, .02, 'black', 1); [[.1, .1], [w - .18, .1], [.1, .95], [w - .18, .95]].forEach(([u, v]) => b(u, v, u + .08, v + .08, 0, 2.2, 'black', 1)); b(-.2, .99, w + .2, 1.03, 1.1, 1.14, 'grey', 1); b(w / 2 - .15, .35, w / 2 + .15, d - .05, .35, .45, 'marsala', 1); },
     dumbbells() { b(0, 0, w, d, 0, .1, 'black', 1); [.35, .7].forEach(z => { b(0, 0, w, d - .05, z, z + .04, 'black', 1); for (let u = .08; u < w - .15; u += .24) b(u, .05, u + .13, d - .1, z + .04, z + .16, 'grey'); }); },
-    shelves() { for (let z = .1; z < 2; z += .6) { b(0, 0, w, d, z, z + .03, 'grey', 1); for (let u = .05; u < w - .4; u += .55) b(u, .05, u + .42, d - .05, z + .03, z + .36, u * 7 % 2 > 1 ? 'oak' : 'cream'); } for (let k = 0; k <= 3; k++) b(k * (w - .04) / 3, 0, k * (w - .04) / 3 + .04, d, 0, 2.2, 'black', 1); },
+    shelves() { const H0 = i.h || 2.2; for (let z = .1; z < H0 - .2; z += .6) { b(0, 0, w, d, z, z + .03, 'grey', 1); for (let u = .05; u < w - .4; u += .55) b(u, .05, u + .42, d - .05, z + .03, z + .36, u * 7 % 2 > 1 ? 'oak' : 'cream'); } for (let k = 0; k <= 3; k++) b(k * (w - .04) / 3, 0, k * (w - .04) / 3 + .04, d, 0, H0, 'black', 1); },
     tank() { cy(w / 2, d / 2, w / 2, .05, 1.8, 'white'); }, screen() { b(0, 0, w, d, .55, 2.05, 'black', 1); b(.05, d, w - .05, d + .01, .6, 2.0, 'mirror'); },
     round() { cy(w / 2, d / 2, w / 2, .71, .76, c); cy(w / 2, d / 2, .06, 0, .71, 'black', 0); },
     desk() { b(0, 0, w, d, .7, .75, c, 1); b(.04, .06, .1, d - .06, 0, .7, c); b(w - .1, .06, w - .04, d - .06, 0, .7, c); b(w / 2 - .17, d / 2 - .1, w / 2 + .17, d / 2 + .12, .75, .77, 'grey', 1); },
@@ -264,7 +264,7 @@ const span = (i, p) => { const [a, b] = place(i, p[0], p[1]), [c, d] = place(i, 
 /* ---------- plan drawing ---------- */
 const S = 60, r1 = n => +n.toFixed(1), m2 = n => n.toFixed(2);
 function planSVG(key, H = HOUSE) {
-  const F = H[key], first = key === 'first', [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v2 ? 'c' : H.alt ? 'b' : 'a');
+  const F = H[key], first = key === 'first', [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
   const X = x => r1((x - X0) * S), Y = y => r1((Y1 - y) * S), o = [];
   const rect = (a, cls, ex = '') => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * S)}" height="${r1((a[3] - a[1]) * S)}" ${ex}/>`);
   const line = (a, b, c, d, cls) => o.push(`<line class="${cls}" x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}"/>`);
@@ -294,7 +294,7 @@ function planSVG(key, H = HOUSE) {
   F.walls.forEach(w => {
     const h = w.x1 - w.x0 > w.y1 - w.y0, lo = h ? w.x0 : w.y0, hi = h ? w.x1 : w.y1, wc = 'wall' + (w.nw ? ' new' : ''), R = (a, b) => h ? [a, w.y0, b, w.y1] : [w.x0, a, w.x1, b];
     let c = lo; const ops = [...w.ops].sort((a, b) => a.a - b.a);
-    ops.forEach(p => { rect(R(c, p.a), wc); c = p.b; }); rect(R(c, hi), wc);
+    if (w.rail) { rect(R(lo, hi), 'glsr'); return; } ops.forEach(p => { rect(R(c, p.a), wc); c = p.b; }); rect(R(c, hi), wc);
     ops.forEach(p => {
       const m0 = h ? w.y0 : w.x0, m1 = h ? w.y1 : w.x1, mid = (m0 + m1) / 2, L = (a, b, q, cls) => h ? line(a, q, b, q, cls) : line(q, a, q, b, cls);
       if (p.k === 'win' || p.k === 'slide' || p.k === 'glassdoor') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); if (p.k === 'slide') { const M = (p.a + p.b) / 2; L(p.a, M + .06, mid - .04, 'gl'); L(M - .06, p.b, mid + .04, 'gl'); } else L(p.a, p.b, mid, 'gl'); }
@@ -337,12 +337,13 @@ function siteSVG(H = HOUSE) {
   const alt = H.alt, Z = H.site, s = 26, [X0, Y0, X1, Y1] = Z.plot, X = x => r1((x - X0) * s), Y = y => r1((Y1 - y) * s), o = [];
   const rect = (a, cls) => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * s)}" height="${r1((a[3] - a[1]) * s)}"/>`), t = (x, y, v, c = 'nm s', e = '') => o.push(`<text class="${c}" x="${X(x)}" y="${Y(y)}" ${e}>${v}</text>`);
   rect(Z.plot, 'lawn'); rect(Z.deck, 'deck'); rect([-2, 2.9, 0, 12.5], 'deck'); rect([-2, 11.2, 5.6, 14.2], 'deck'); rect([5.6, 13.48, 13, 14.2], 'deck'); rect(Z.pool, 'water');
-  if (alt) { rect([0, 13.48, 13, 16.98], 'flat'); t(9.3, 15.7, 'Roof terrace'); t(2.8, 15.4, 'Flat roof'); if (H.basement) rect([1.4, 12.55, 4.4, 13.25], 'water'), o.push(`<rect class="bsm" x="${X(0)}" y="${Y(16.98)}" width="${16 * s}" height="${r1(3.5 * s)}"/>`); }
+  if (alt && !H.v3) { rect([0, 13.48, 13, 16.98], 'flat'); t(9.3, 15.7, 'Roof terrace'); t(2.8, 15.4, 'Flat roof'); if (H.basement) rect([1.4, 12.55, 4.4, 13.25], 'water'), o.push(`<rect class="bsm" x="${X(0)}" y="${Y(16.98)}" width="${16 * s}" height="${r1(3.5 * s)}"/>`); }
   rect([0, 2.9, 5.6, 11.2], 'flat'); rect([3.9, 9.4, 5.6, 11.9], alt ? 'tiles dk' : 'tiles'); rect([GX0 - .55, -.6, GX1 + .55, LEN + .5], alt ? 'tiles dk' : 'tiles'); if (alt) { rect([0, 2.9, 5.6, 9.4], 'flat'); rect([.35, 7.1, 4.1, 9.1], 'tankz'); rect([3.42, 7.15, 3.9, 7.65], 'chim'); [[1.15, 8.35, .55], [2.45, 8.35, .55], [3.5, 8.67, .32]].forEach(([x, y, r]) => o.push(`<circle class="fu" cx="${X(x)}" cy="${Y(y)}" r="${r1(r * s)}"/>`)); t(-1.0, 9.2, 'Water tanks', 'nm s', 'style="text-anchor:end"'); o.push(`<path class="dm" d="M${X(-.9)} ${Y(9.05) - 4}L${X(.6)} ${Y(8.6)}"/>`); } rect(Z.pav, alt ? 'tiles dk' : 'tiles'); rect(Z.carport, 'flat');
+  if (H.v3) { rect([0, H.front, 5.6, 2.9], 'flat'); t(2.75, 1.55, 'Master terrace'); }
   o.push(`<path class="ridge" d="M${X(9.3)} ${Y(-.6)}V${Y(LEN + .5)}"/>`); rect([6.5, 5.3, 7.3, 6.2], 'water'); if (alt) { PV.forEach(p => rect(p, 'pv')); t(8.27, 2.9, '11 solar panels', 'nm s pvt', `transform="rotate(-90 ${X(8.27)} ${Y(2.9)})"`); t(10.35, 2.9, '11 solar panels', 'nm s pvt', `transform="rotate(-90 ${X(10.35)} ${Y(2.9)})"`); }
   t(9.3, -5.5, 'Pool 8.0 x 4.0'); t(17.5, -4.9, 'Outdoor kitchen'); t(17.5, -5.7, '3.8 x 4.6', 'sz s'); t(-10.8, 15, 'Carport, 2 cars'); t(-10.8, 14.2, '6.4 x 6.5', 'sz s'); t(2.7, 6.5, 'Flat roof'); t(alt ? 12.35 : 7.4, 9.5, 'Tiled pitch'); t(-8, -9, 'Lawn');
   const dim = (a, b, c, d, side) => { o.push(`<line class="cl" x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}"/>`); const v = m2(Math.hypot(c - a, d - b)); a === c ? o.push(`<text class="cn" text-anchor="start" x="${X(a) + 4}" y="${(Y(b) + Y(d)) / 2 + 4}">${v}</text>`) : o.push(`<text class="cn" x="${(X(a) + X(c)) / 2}" y="${Y(b) - 5}">${v}</text>`); };
-  dim(11.5, -3.4, 11.5, 0); dim(13.3, -5.5, 15.6, -5.5); dim(-7.6, 12.2, 0, 12.2 - 0); dim(7, -8.9, 7, -7.4); if (alt) { dim(8, 16.98, 8, 19.8); dim(13, 15, 20.8, 15); }
+  dim(11.5, -3.4, 11.5, 0); dim(13.3, -5.5, 15.6, -5.5); dim(-7.6, 12.2, 0, 12.2 - 0); dim(7, -8.9, 7, -7.4); if (H.v3) { dim(8, LEN + .5, 8, 19.8); dim(GX1 + .55, 11, 20.8, 11); } else if (alt) { dim(8, 16.98, 8, 19.8); dim(13, 15, 20.8, 15); }
   t(9.3, -13.2, 'Pool side', 'side');
   return `<svg class="plan" viewBox="0 0 ${(X1 - X0) * s} ${(Y1 - Y0) * s}" role="img" aria-label="Site and roof plan">${o.join('')}</svg>`;
 }
