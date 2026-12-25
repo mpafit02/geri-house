@@ -1,5 +1,5 @@
-:root{color-scheme:light;--bg:#fff;--ink:#172322;--mute:#55625f;--line:#d5dbd8;--pool:#0f6476;--tile:#a8452a;--wood:#f2e6d6;--stone:#f1f0ec;--bath:#dfecef;--out:#e6e9dc;--fu:#fff;--wall:#1b2625;--p0:#dbe6c8;--p1:#f0eadd;--p2:#8fc9d6;--p3:#fff;--p4:#d99a83;--p5:#c98a00;--p6:#d8ecf0;--p7:#cfe5ea;--p8:#d8d0bf;--p9:#8a5a34;--p10:#4db5cf;--p11:#a98a75;--p12:#cdb5a4}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14201f;--ink:#eef3f1;--mute:#a9b8b4;--line:#33443f;--pool:#6cc3d3;--tile:#f0906f;--wood:#3a3327;--stone:#22302e;--bath:#1f3a41;--out:#2a3a2c;--fu:#1a2927;--wall:#e7efec;--p0:#26382a;--p1:#3a3a33;--p2:#1c6475;--p3:#4b5956;--p4:#7c4636;--p5:#e5ae35;--p6:#24464e;--p7:#2b4b53;--p8:#3b3a30;--p9:#c99565;--p10:#8fe0f2;--p11:#4d372b;--p12:#4d372b}
+:root{color-scheme:light;--bg:#fff;--ink:#172322;--mute:#55625f;--line:#d5dbd8;--pool:#0f6476;--tile:#a8452a;--wood:#f2e6d6;--stone:#f1f0ec;--bath:#dfecef;--out:#e6e9dc;--fu:#fff;--wall:#1b2625;--p0:#dbe6c8;--p1:#f0eadd;--p2:#8fc9d6;--p3:#fff;--p4:#d99a83;--p5:#c98a00;--p6:#d8ecf0;--p7:#cfe5ea;--p8:#d8d0bf;--p9:#8a5a34;--p10:#4db5cf;--p11:#a98a75;--p12:#cdb5a4;--l1:#e0a100;--l2:#d9601a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14201f;--ink:#eef3f1;--mute:#a9b8b4;--line:#33443f;--pool:#6cc3d3;--tile:#f0906f;--wood:#3a3327;--stone:#22302e;--bath:#1f3a41;--out:#2a3a2c;--fu:#1a2927;--wall:#e7efec;--p0:#26382a;--p1:#3a3a33;--p2:#1c6475;--p3:#4b5956;--p4:#7c4636;--p5:#e5ae35;--p6:#24464e;--p7:#2b4b53;--p8:#3b3a30;--p9:#c99565;--p10:#8fe0f2;--p11:#4d372b;--p12:#4d372b;--l1:#ffd257;--l2:#ff9a55}
 .plan{display:block;width:100%;min-width:860px;height:auto;font-family:"Hanken Grotesk",system-ui,sans-serif}
 .plan text{fill:var(--ink);text-anchor:middle;font-size:12px}
 .plan .nm{font-size:15px;font-weight:600}
@@ -54,3 +54,10 @@
 .tankz{fill:var(--p7);stroke:var(--ink)}
 .bsm{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
 .plan .glsr{fill:var(--p7);stroke:var(--pool);stroke-width:1}
+.light .fu,.light .slat,.light .mir,.light .artp,.light .st,.light .sto{opacity:.45}
+.led{stroke-width:4.5;stroke-linecap:round;fill:none}
+.led.cove{stroke:var(--l1)}
+.led.low,.led.wall,.led.shelf{stroke:var(--l2)}
+.led.low{stroke-width:3.5}
+.spot{fill:var(--bg);stroke:var(--ink);stroke-width:1.8}
+.plan .ln{font-size:11px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
