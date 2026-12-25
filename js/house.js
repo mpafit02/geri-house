@@ -1,6 +1,7 @@
 /* One data model for the plans and the 3D. Metres. x runs left to right seen from the pool,
    y runs from the pool front (0) to the rear. Everything is drawn from this file. */
-const GX0 = 5.6, GX1 = 13.0, LEN = 13.48, FFL = 3.35, CEIL = 3.0;
+const GX0 = 5.6, GX1 = 13.0, LEN = 13.48, CEIL = 3.0;
+let FFL = 3.35; // first floor level. Plan D sets its own while it is on screen
 const slide = (a, b, z1 = 2.5) => ({ a, b, z0: 0, z1, k: 'slide' });
 const win = (a, b, z0 = 0, z1 = 2.5) => ({ a, b, z0, z1, k: 'win' });
 const arch = (a, b, z1, spring) => ({ a, b, z0: 0, z1, spring, k: 'arch' });
@@ -185,6 +186,7 @@ const area = r => (r[2] - r[0]) * (r[3] - r[1]);
 function parts(i) {
   const flip = i.f === 'e' || i.f === 'w', w = flip ? i.y1 - i.y0 : i.x1 - i.x0, d = flip ? i.x1 - i.x0 : i.y1 - i.y0, c = i.c, P = [];
   const b = (...a) => P.push(a), cy = (u, v, r, z0, z1, m, plan = 1) => P.push({ c: [u, v, r], z: [z0, z1], m, plan });
+  if (typeof PARTS_D === 'object' && PARTS_D[i.t]) { PARTS_D[i.t](w, d, b, cy, i); return P; }
   const legs = (z, m, s = .05) => [[.02, .02], [w - .02 - s, .02], [.02, d - .02 - s], [w - .02 - s, d - .02 - s]].forEach(([u, v]) => b(u, v, u + s, v + s, 0, z, m));
   ({
     bed() {
@@ -264,15 +266,16 @@ const span = (i, p) => { const [a, b] = place(i, p[0], p[1]), [c, d] = place(i, 
 /* ---------- plan drawing ---------- */
 const S = 60, r1 = n => +n.toFixed(1), m2 = n => n.toFixed(2);
 function planSVG(key, H = HOUSE) {
-  const F = H[key], first = key === 'first', [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
+  const S = H.v4 ? 44 : 60, F = H[key], first = key === 'first' && !H.v4, [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v4 ? 'e' : H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
   const X = x => r1((x - X0) * S), Y = y => r1((Y1 - y) * S), o = [];
   const rect = (a, cls, ex = '') => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * S)}" height="${r1((a[3] - a[1]) * S)}" ${ex}/>`);
   const line = (a, b, c, d, cls) => o.push(`<line class="${cls}" x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}"/>`);
   const text = (x, y, s, cls, ex = '') => o.push(`<text class="${cls}" x="${x}" y="${y}" ${ex}>${s}</text>`);
-  F.rooms.forEach(r => (r.fr || [r.r]).forEach(a => rect(a, 'fl ' + r.f)));
+  if (F.under) F.under.forEach(a => rect(a, 'fl stone'));
+  F.rooms.forEach(r => (r.fr || [r.r]).forEach(a => rect(a, 'fl ' + r.f))); if (F.draw) F.draw({ rect, line, text, X, Y });
   if (first) rect([9.1, 7.7, 12.7, 9.85], 'fl void');
-  const thin = ['slats', 'mirror', 'mirrorwall', 'art'];
-  F.items.filter(i => !thin.includes(i.t)).forEach(i => parts(i).forEach(p => {
+  const thin = ['slats', 'mirror', 'mirrorwall', 'art']; const nofu = ['halo', 'cord'];
+  F.items.filter(i => !thin.includes(i.t) && !nofu.includes(i.t)).forEach(i => parts(i).forEach(p => {
     if (p.c) { if (!p.plan) return; const [x, y] = place(i, p.c[0], p.c[1]); o.push(`<circle class="fu" cx="${X(x)}" cy="${Y(y)}" r="${r1(p.c[2] * S)}"/>`); }
     else if (p[7]) rect(span(i, p), i.t === 'rug' ? 'rug' : i.t === 'slats' ? 'slat' : i.t === 'mirror' || i.t === 'mirrorwall' || (i.mir && p[6] === 'black') ? 'mir' : 'fu', `rx="${['table', 'coffee', 'arm', 'bed', 'tub'].includes(i.t) ? 5 : 1}"`);
   }));
@@ -300,6 +303,7 @@ function planSVG(key, H = HOUSE) {
       if (p.k === 'win' || p.k === 'slide' || p.k === 'glassdoor') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); if (p.k === 'slide') { const M = (p.a + p.b) / 2; L(p.a, M + .06, mid - .04, 'gl'); L(M - .06, p.b, mid + .04, 'gl'); } else L(p.a, p.b, mid, 'gl'); }
       if (p.k === 'pocket') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); L(p.a + .3, p.b, mid, 'leaf'); }
       if (p.k === 'arch' || p.k === 'gap') { L(p.a, p.b, m0, 'th dash'); L(p.a, p.b, m1, 'th dash'); }
+      if (p.k === 'pivot') { const q = p.a + .45; line(q, m0 - .1, q + 1.1, m1 + 1.15, 'leaf'); L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); }
       if (p.k === 'door' || p.k === 'front' || p.k === 'glassdoor') {
         const W0 = p.b - p.a - (p.k === 'front' ? .3 : 0), hg = p.hinge === 'a' ? p.a : p.b, ot = p.hinge === 'a' ? p.a + W0 : p.b - W0, q = p.side > 0 ? m1 : m0, tip = q + p.side * W0;
         const A = h ? [hg, tip] : [tip, hg], B = h ? [ot, q] : [q, ot], H = h ? [hg, q] : [q, hg];
@@ -329,11 +333,12 @@ function planSVG(key, H = HOUSE) {
   hor(C.bottom, base.bottom, 1); if (C.top) hor(C.top, base.top, -1); ver(C.left, xl, -1); if (C.right) ver(C.right, base.right, 1);
   // scale bar and side names
   const by = (Y1 - Y0) * S - 8, bx = X(xl); for (let k = 0; k < 5; k++) o.push(`<rect class="${k % 2 ? 'b0' : 'b1'}" x="${bx + k * S}" y="${by - 6}" width="${S}" height="6"/>`);
-  text(bx + 5 * S + 6, by, '5 m', 'dn', 'text-anchor="start"'); text(X(12.2), by, 'Pool side', 'side');
-  text(X(11.6), 16, 'Rear', 'side');
+  text(bx + 5 * S + 6, by, '5 m', 'dn', 'text-anchor="start"'); text(X(H.v4 ? 29 : 12.2), by, 'Pool side', 'side');
+  text(X(H.v4 ? 29 : 11.6), 16, H.v4 ? 'Front court' : 'Rear', 'side');
   return `<svg class="plan" viewBox="0 0 ${r1((X1 - X0) * S)} ${r1((Y1 - Y0) * S)}" role="img" aria-label="${F.title} plan with dimensions"><defs><marker id="ar${uid}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="ah"/></marker></defs>${o.join('').replaceAll('class="arr"', `class="arr" marker-end="url(#ar${uid})"`)}</svg>`;
 }
 function siteSVG(H = HOUSE) {
+  if (H.v4) return siteD(H);
   const alt = H.alt, Z = H.site, s = 26, [X0, Y0, X1, Y1] = Z.plot, X = x => r1((x - X0) * s), Y = y => r1((Y1 - y) * s), o = [];
   const rect = (a, cls) => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * s)}" height="${r1((a[3] - a[1]) * s)}"/>`), t = (x, y, v, c = 'nm s', e = '') => o.push(`<text class="${c}" x="${X(x)}" y="${Y(y)}" ${e}>${v}</text>`);
   rect(Z.plot, 'lawn'); rect(Z.deck, 'deck'); rect([-2, 2.9, 0, 12.5], 'deck'); rect([-2, 11.2, 5.6, 14.2], 'deck'); rect([5.6, 13.48, 13, 14.2], 'deck'); rect(Z.pool, 'water');
