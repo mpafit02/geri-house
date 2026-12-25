@@ -266,7 +266,7 @@ const span = (i, p) => { const [a, b] = place(i, p[0], p[1]), [c, d] = place(i, 
 /* ---------- plan drawing ---------- */
 const S = 60, r1 = n => +n.toFixed(1), m2 = n => n.toFixed(2);
 function planSVG(key, H = HOUSE) {
-  const S = H.v4 ? 44 : 60, F = H[key], first = key === 'first' && !H.v4, [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v4 ? 'e' : H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
+  const S = H.v4 ? 44 : 60, F = H[key], first = key === 'first' && !H.v4, [X0, X1, Y0, Y1] = F.box || (first ? [3.45, 15.15, -2, 15.4] : [-2, 15.2, -2, 15.4]), base = F.base || { bottom: 0, top: LEN, left: first ? 5.6 : 0, right: 13 }, uid = key + (H.v4 ? 'e' : H.v5 ? 'f' : H.v3 ? 'd' : H.v2 ? 'c' : H.alt ? 'b' : 'a');
   const X = x => r1((x - X0) * S), Y = y => r1((Y1 - y) * S), o = [];
   const rect = (a, cls, ex = '') => o.push(`<rect class="${cls}" x="${X(a[0])}" y="${Y(a[3])}" width="${r1((a[2] - a[0]) * S)}" height="${r1((a[3] - a[1]) * S)}" ${ex}/>`);
   const line = (a, b, c, d, cls) => o.push(`<line class="${cls}" x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}"/>`);
@@ -301,6 +301,7 @@ function planSVG(key, H = HOUSE) {
     ops.forEach(p => {
       const m0 = h ? w.y0 : w.x0, m1 = h ? w.y1 : w.x1, mid = (m0 + m1) / 2, L = (a, b, q, cls) => h ? line(a, q, b, q, cls) : line(q, a, q, b, cls);
       if (p.k === 'win' || p.k === 'slide' || p.k === 'glassdoor') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); if (p.k === 'slide') { const M = (p.a + p.b) / 2; L(p.a, M + .06, mid - .04, 'gl'); L(M - .06, p.b, mid + .04, 'gl'); } else L(p.a, p.b, mid, 'gl'); }
+      if (p.k === 'gslide') { const q = (p.b - p.a) * .28, w = (p.b - p.a) / 2; L(p.a, p.b, m0, 'th dash'); L(p.a, p.b, m1, 'th dash'); L(p.a - w + q, p.a + q, mid, 'gl'); L(p.b - q, p.b + w - q, mid, 'gl'); }
       if (p.k === 'pocket') { L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); L(p.a + .3, p.b, mid, 'leaf'); }
       if (p.k === 'arch' || p.k === 'gap') { L(p.a, p.b, m0, 'th dash'); L(p.a, p.b, m1, 'th dash'); }
       if (p.k === 'pivot') { const q = p.a + .45; line(q, m0 - .1, q + 1.1, m1 + 1.15, 'leaf'); L(p.a, p.b, m0, 'th'); L(p.a, p.b, m1, 'th'); }

@@ -120,6 +120,9 @@
           if (p.n && p.k === 'win') for (let i = 1; i < p.n; i++) { const s = p.a + (p.b - p.a) * i / p.n; fr(s - .035, s + .035, p.z0, top); } if (p.tr && p.tr < top) fr(p.a, p.b, p.tr, p.tr + .1);
           g(p.a, p.b);
         }
+        if (p.k === 'gslide') { // two black-framed glass leaves, shown half open
+          const w = (p.b - p.a) * .28, z1 = Math.min(p.z1 - .02, H); [[p.a, p.a + w, 1], [p.b - w, p.b, 0]].forEach(([a, b, l]) => { fr(a, b, .01, .07); if (p.z1 <= H) fr(a, b, z1 - .05, z1); const e = l ? b : a; P(M.black, l ? e - .05 : e, l ? e : e + .05, .01, z1, mid - .022, mid + .022); if (H > 1.05) P(M.black, a, b, 1.02, 1.05, mid - .02, mid + .02); P(M.glass, a, b, .07, z1, mid - .006, mid + .006); if (H > 1.3) [-1, 1].forEach(s => P(M.brass, l ? e - .04 : e + .02, l ? e - .02 : e + .04, .9, 1.25, mid + s * .035 - .008, mid + s * .035 + .008)); });
+        }
         if (p.k === 'pocket') P(M.oak, p.a + .55, p.b, .01, Math.min(2.18, H), mid - .02, mid + .02);
         if (p.k === 'door' || p.k === 'front') { // leaf, shown ajar inside
           const W0 = p.b - p.a, hg = p.hinge === 'a' ? p.a : p.b, q = p.side > 0 ? t1 : t0, e = q + p.side * W0, z = Math.min((p.z1 || 2.2) - .02, H);
@@ -260,7 +263,11 @@
     entry: cLamps('entry'), dining: cLamps('dining'), mirror: cLamps('mirror'), master: [{ b: 'first', cut: 2.6, p: [4.6, 3.5, 1.6], t: [1.75, 6.95, 1.0] }, LIGHT.master], dressing: [{ b: 'first', cut: 2.6, p: [2.5, 3.75, 1.6], t: [5.4, 4.35, 1.05] }, LIGHT.master],
     gym: [{ b: 'ground', cut: 2.95, p: [12.45, 10.55, 1.65], t: [9.9, 12.9, .95] }, [[10.9, 11.4, 2.5, .7], [10.0, 12.6, 2.4, .4]]], library: [{ b: 'ground', cut: 2.95, p: [8.4, 12.75, 1.68], t: [6.4, 10.5, 1.15] }, [[7.3, 12.2, 2.4, .6], [6.8, 10.9, 2.3, .6]]] };
   ROOM_C.display = [{ b: 'ground', cut: 2.95, wide: 1, p: [6.75, 11.2, 1.6], t: [8.8, 12.1, 1.4] }, LIGHT.library]; ROOM_C.walkin = [{ b: 'first', cut: 2.6, wide: 1, p: [4.4, 6.45, 1.62], t: [4.55, 8.6, 1.15] }, [[4.5, 7.8, 2.3, .6]]]; ROOM.display = ROOM_A.display = ROOM.walkin = ROOM_A.walkin = [];
-  const verRooms = h => h.v3 ? ROOM_C : h.v2 ? ROOM : ROOM_A, vid = h => h.v4 ? 'd' : h.v3 ? 'c' : h.v2 ? 'b' : h.alt ? 'a' : 'o';
+  const ROOM_E = { ...ROOM_C, kitchen: [{ b: 'ground', cut: 2.95, wide: 1, p: [9.5, 6.6, 1.66], t: [11.6, 4.6, 1.05] }, [[10.8, 5.2, 1.75, .8], [12.2, 5.2, 1.4, .45], [10.6, 6.6, 2.5, .4]]], kpantry: [{ b: 'ground', cut: 2.95, wide: 1, p: [11.7, 4.0, 1.66], t: [9.9, 7.2, 1.2] }, LIGHT.kitchen], kdoor: [{ b: 'ground', cut: 2.95, wide: 1, p: [6.05, 7.3, 1.66], t: [9.3, 5.4, 1.2] }, [[7.1, 5.3, 1.85, .8], [10.8, 5.3, 2.4, .7], [7.4, 8.6, 2.5, .4]]],
+    dining: [{ b: 'ground', cut: 2.95, wide: 1, p: [8.75, 7.35, 1.66], t: [6.4, 4.6, .9], fire: 1 }, [[7.1, 5.3, 1.85, .9], FL_C, [2.6, 5.2, 2.6, .4]]], guest: [{ b: 'ground', cut: 2.95, wide: 1, p: [6.2, 10.85, 1.64], t: [8.7, 12.2, .95] }, [[8.7, 11.0, .95, .5], [8.7, 13.0, .95, .5], [7.2, 11.6, 2.5, .5]]],
+    library: [{ b: 'first', cut: 2.8, wide: 1, p: [9.4, 11.2, 1.66], t: [6.4, 11.5, 1.1] }, [[8.2, 11.4, 2.3, .7], [6.9, 10.8, 2.2, .5], [11, 11.4, 2.3, .6]]], desks: [{ b: 'first', cut: 2.8, wide: 1, p: [8.75, 10.45, 1.66], t: [10.6, 12.8, .95] }, LIGHT.library], display: [{ b: 'first', cut: 2.8, wide: 1, p: [9.9, 10.6, 1.62], t: [12.5, 11.9, 1.35] }, LIGHT.library] };
+  ['kpantry', 'kdoor', 'guest', 'desks', 'kitchen'].forEach(k => [ROOM, ROOM_A, ROOM_C].forEach(R => { R[k] = k === 'kitchen' ? [CLOSE.kitchen, LIGHT.kitchen] : []; }));
+  const verRooms = h => h.v5 ? ROOM_E : h.v3 ? ROOM_C : h.v2 ? ROOM : ROOM_A, vid = h => h.v4 ? 'd' : h.v5 ? 'e' : h.v3 ? 'c' : h.v2 ? 'b' : h.alt ? 'a' : 'o';
   const useRooms = R => { for (const k in R) [CLOSE[k], LIGHT[k]] = R[k]; };
   const DRAPE = { ground: [[.42, .9, 3.24], [4.02, 4.36, 3.24], [6.1, 6.6, 3.44]], first: [[.42, .86, 3.24], [4.06, 4.36, 3.24], [6.2, 6.62, .34], [9.0, 9.22, .34], [9.4, 9.62, .34], [11.93, 12.4, .34]], basement: [] };
   const PIC = tex(1024, 576, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h * .62); q.addColorStop(0, '#2c4a6e'); q.addColorStop(.6, '#d98f5c'); q.addColorStop(1, '#f6cf92'); g.fillStyle = q; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,240,205,.95)'; g.beginPath(); g.arc(w * .66, h * .5, 24, 0, 7); g.fill(); [['#7c6578', .5, 40], ['#4d4a62', .57, 34], ['#2b3248', .65, 26]].forEach(([c, y, a], k) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, h * y + Math.sin(x / 90 + k * 2) * a + Math.sin(x / 37 + k) * a * .35); g.lineTo(w, h); g.fill(); }); const s0 = g.createLinearGradient(0, h * .74, 0, h); s0.addColorStop(0, '#a87b62'); s0.addColorStop(1, '#1d2b3e'); g.fillStyle = s0; g.fillRect(0, h * .76, w, h * .24); g.fillStyle = 'rgba(255,226,170,.35)'; for (let i = 0; i < 60; i++) g.fillRect(w * .66 - 60 + rnd() * 120, h * (.77 + rnd() * .22), 20 + rnd() * 40, 2); }, 1, 1), picM = new THREE.MeshBasicMaterial({ map: PIC, toneMapped: false });
@@ -331,7 +338,7 @@
       f.rooms.forEach(r => (r.fr || [r.r]).forEach(a => U.floor(r.f, a, FFL + .012))); if (!full) { slab(U); if (alt) altSlab(U); } walls(U, f.walls, FFL, c, inn ? 2 : c < 4); if (inn) inside(U, 'first', f, FFL, cut); furnish(U, f.items, FFL, c); if (shot && shot.p && view === 'first') f.items.filter(i => i.t === 'mirror' || i.mir || i.t === 'vanity').forEach(i => house.add(glass(i.t === 'vanity' ? { ...i, h: 2.085 } : i, FFL))); else flat(U, f.items, FFL, c);
       U.box(M.glass, 9.09, 7.7, FFL, 9.11, 8.8, FFL + .95); U.rod(M.oak, [9.1, 7.7, FFL + .97], [9.1, 8.8, FFL + .97], .03);
       [[6.65, 9.0], [9.6, 11.95]].forEach(([a, b]) => U.box(M.glass, a, -.02, FFL, b, 0, FFL + Math.min(.95, c))); // Juliet glass
-      if (H.v3) U.box(M.glass, 9.4, LEN, FFL, 11.6, LEN + .02, FFL + Math.min(.95, c));
+      if (H.v3 && !H.v5) U.box(M.glass, 9.4, LEN, FFL, 11.6, LEN + .02, FFL + Math.min(.95, c));
       U.box(M.black, 9.0, -.03, FFL, 9.6, .02, FFL + Math.min(2.45, c));
       if (alt) f.items.filter(i => i.t === 'screen').forEach(i => { if (c > 2) ug0.push(picture(i, FFL)); }); const ug = U.done(); ug0.forEach(m => ug.add(m)); ug.position.y = lift; house.add(ug);
       if (view !== 'exterior' && !loft) f.rooms.filter(r => r.n).forEach(r => { const s = tag(r, FFL + lift + cut + .35); lab.push(s); house.add(s); });
@@ -446,7 +453,7 @@
     const out = k === 'out', F = h[out ? 'ground' : k], zone = out ? (h.v4 ? h.out.zone : [[h.v3 ? -21.4 : -16.4, -13.4, 20.4, 19.4]]) : F.rooms.flatMap(rects), has = (x, y) => F.rooms.some(r => rects(r).some(a => inR(a, x, y, .02))), solid = [];
     F.walls.forEach(w => {
       const hz = w.x1 - w.x0 > w.y1 - w.y0, lo = hz ? w.x0 : w.y0, hi = hz ? w.x1 : w.y1, t0 = hz ? w.y0 : w.x0, t1 = hz ? w.y1 : w.x1, add = (a, b) => { if (b - a > .01) solid.push(hz ? [a, t0, b, t1, 1] : [t0, a, t1, b, 1]); }; let c = lo;
-      [...w.ops].sort((a, b) => a.a - b.a).forEach(p => { const m = (p.a + p.b) / 2, s = v => hz ? has(m, v) : has(v, m), ok = out ? p.k === 'arch' : ['door', 'pocket', 'gap', 'arch', 'glassdoor', 'slide'].includes(p.k) && p.z0 < .1 && s(t0 - .25) && s(t1 + .25); if (ok) { add(c, p.a); c = p.b; } }); add(c, hi);
+      [...w.ops].sort((a, b) => a.a - b.a).forEach(p => { const m = (p.a + p.b) / 2, s = v => hz ? has(m, v) : has(v, m), ok = out ? p.k === 'arch' : ['door', 'pocket', 'gap', 'arch', 'glassdoor', 'slide', 'gslide'].includes(p.k) && p.z0 < .1 && s(t0 - .25) && s(t1 + .25), q = p.k === 'gslide' ? (p.b - p.a) * .28 : 0; if (ok) { add(c, p.a + q); c = p.b - q; } }); add(c, hi);
     });
     if (h.v4) solid.push(...(out ? h.out.solid : F.solid || [])); else { if (k === 'ground') solid.push(...(h.v3 ? [[9.1, 7.7, 11.42, 8.72, 1], [10.85, 7.7, 12.7, 9.85, 1]] : [[9.1, 7.7, 12.7, 9.85, 1]])); if (out) solid.push([5.2, -7.5, 13.4, -3.3, 1], [19.1, -7.2, 19.4, -2.6, 1], [18.45, -7.0, 19.15, -2.8, 0], [16.15, -6.8, 17.45, -3.0, 0], [17.35, -1.4, 18.95, -.9, 0], ...(h.v3 ? [[-14.65, 11.5, -14.3, 18, 1], [-14.6, 11.5, -7.6, 11.8, 1], [-14.6, 17.05, -7.6, 18, 1], [-7.9, 11.5, -7.6, 12.75, 1], [-7.9, 13.65, -7.6, 18, 1], [-13.95, 12.45, -9.35, 14.3, 0], [-13.95, 15.25, -9.35, 17.1, 0]] : [[-14, 11.5, -7.6, 18, 1]]), [-2.5, -9.6, .6, -7.3, 1]); }
     F.items.filter(i => BIG.has(i.t)).forEach(i => solid.push([i.x0, i.y0, i.x1, i.y1, 0]));
@@ -466,8 +473,8 @@
   }
 
   // ---- places: every room of every floor, with its own angles
-  const SHOTS = { ground: { Living: [['living', 'Whole room'], ['seat', 'TV and fire from the sofa'], ['fire', 'Fireplace'], ['tv', 'TV wall']], 'Entrance hall': [['entry', 'From the front door'], ['mirror', 'Hall mirror']], Dining: [['dining', 'Dining table']], Kitchen: [['kitchen', 'Island']], Study: [['library', 'Library'], ['display', 'Glass display wall']], 'Store under stairs': [['store', 'Inside'], ['storedoor', 'Door from the hall']], 'Games room + cinema': [['games', 'Pool table and bar'], ['cinema', 'Cinema seats']], Gym: [['gym', 'Machines']] },
-    first: { 'Master bedroom': [['master', 'Bed wall'], ['dressing', 'Dressing table']], 'Walk-in': [['walkin', 'Closets']], 'En suite': [['ensuite', 'Bathroom'], ['ensuite2', 'Basins and toilet']], 'Bedroom 3': [['bed3', 'Bed wall']], 'Bedroom 4': [['bed4', 'Bed wall']], Landing: [['stairart', 'Stair wall']], Laundry: [['laundry', 'Washing machine and dryer']], 'Master terrace': [['mterrace', 'Pool view'], ['mseat', 'Seating']], 'Cinema + games': [['cinema', 'Cinema seats'], ['games', 'Pool table and bar']] }, basement: { Gym: [['gym', 'Machines']] } };
+  const SHOTS = { ground: { Living: [['living', 'Whole room'], ['seat', 'TV and fire from the sofa'], ['fire', 'Fireplace'], ['tv', 'TV wall']], 'Entrance hall': [['entry', 'From the front door'], ['mirror', 'Hall mirror']], Dining: [['dining', 'Dining table'], ['kdoor', 'Kitchen sliding door']], Kitchen: [['kitchen', 'Island'], ['kpantry', 'Tall cupboards']], 'Guest bedroom': [['guest', 'Bed wall']], Study: [['library', 'Library'], ['display', 'Glass display wall']], 'Store under stairs': [['store', 'Inside'], ['storedoor', 'Door from the hall']], 'Games room + cinema': [['games', 'Pool table and bar'], ['cinema', 'Cinema seats']], Gym: [['gym', 'Machines']] },
+    first: { Study: [['library', 'Library and sofa'], ['desks', 'Two work places'], ['display', 'Glass display wall']], 'Master bedroom': [['master', 'Bed wall'], ['dressing', 'Dressing table']], 'Walk-in': [['walkin', 'Closets']], 'En suite': [['ensuite', 'Bathroom'], ['ensuite2', 'Basins and toilet']], 'Bedroom 3': [['bed3', 'Bed wall']], 'Bedroom 4': [['bed4', 'Bed wall']], Landing: [['stairart', 'Stair wall']], Laundry: [['laundry', 'Washing machine and dryer']], 'Master terrace': [['mterrace', 'Pool view'], ['mseat', 'Seating']], 'Cinema + games': [['cinema', 'Cinema seats'], ['games', 'Pool table and bar']] }, basement: { Gym: [['gym', 'Machines']] } };
   const pose = (p, t, o = {}) => ({ x: p[0], y: p[1], z: p[2], yaw: Math.atan2(t[1] - p[1], t[0] - p[0]), pitch: Math.atan2(t[2] - p[2], Math.hypot(t[0] - p[0], t[1] - p[1])), ...o });
   const doorsOf = N => N.doors || (N.doors = N.F.walls.flatMap(w => { const hz = w.x1 - w.x0 > w.y1 - w.y0; return w.ops.filter(p => p.k === 'door').map(p => hz ? [(p.a + p.b) / 2, w.y0] : [w.x0, (p.a + p.b) / 2]); }));
   function corners(h, k, r) { // the most open views of a room, taken from its corners
@@ -486,7 +493,7 @@
   }
 
   // ---- state
-  const MODEL = { villa: () => HOUSE_D, alt3: () => HOUSE_ALT3, alt2: () => HOUSE_ALT2, alt: () => HOUSE_ALT, now: () => HOUSE }; let model = 'alt2', tab = 'outside', spot = null, ang = 0, built = '', wallH = 1.5, turning = false; const subs = [], tell = () => subs.forEach(f => f(state()));
+  const MODEL = { villa: () => HOUSE_D, alt3: () => HOUSE_ALT3, alt4: () => HOUSE_ALT4, alt2: () => HOUSE_ALT2, alt: () => HOUSE_ALT, now: () => HOUSE }; let model = 'alt2', tab = 'outside', spot = null, ang = 0, built = '', wallH = 1.5, turning = false; const subs = [], tell = () => subs.forEach(f => f(state()));
   const me = { on: false, k: 'ground', x: 0, y: 0, z: 1.6, yaw: 0, pitch: 0, fov: 60, vy: 0, vp: 0, room: null, dim: 0 }; const keys = new Set(), stick = [0, 0]; let path = null, tween = null, exposure = 0;
   const state = () => ({ model, tab, place: spot && spot.id, name: spot && spot.n, area: spot && spot.area, ang, angs: spot ? spot.angs : [], walking: me.on, night, wallH, names, turning, tabs: places(H), floorView: spot && ['ground', 'first', 'basement', 'exploded'].includes(spot.view), me, link: link() });
   const baseFov = wide => { const f = Math.min(80, 2 * Math.atan(Math.tan(.56) / cam.aspect) * 180 / Math.PI); return wide ? Math.max(f, cam.aspect > 1.2 ? 56 : 74) : Math.max(f, 44); };
@@ -557,9 +564,9 @@
   }
   const find = id => { const P = places(H); for (const t in P) if (P[t].list.some(p => p.id === id)) return t; return null; };
   function setModel(m, t, id, a) { if (!MODEL[m]) m = 'alt2'; model = m; H = MODEL[m](); setStage(); if (H.alt && !H.v4) useRooms(verRooms(H)); const P = places(H), i = id || (spot && spot.id); t = t || (P[tab] && P[tab].list.some(p => p.id === i) ? tab : find(i) || (P[tab] ? tab : 'ground')); go(t, i, a ?? 0, false); }
-  function link() { return spot ? `#v/${{ villa: 'd', alt3: 'c', alt2: 'b', alt: 'a', now: 'original' }[model]}/${tab}/${spot.id}${ang > 0 ? '/' + (ang + 1) : ''}` : ''; }
+  function link() { return spot ? `#v/${{ villa: 'd', alt4: 'e', alt3: 'c', alt2: 'b', alt: 'a', now: 'original' }[model]}/${tab}/${spot.id}${ang > 0 ? '/' + (ang + 1) : ''}` : ''; }
   let first = true; function mark() { if (first) return; try { history.replaceState(null, '', link()); } catch (e) { /* framed page */ } }
-  const parse = () => { const h = location.hash.split('/'); if (h[0] !== '#v') return false; setModel({ d: 'villa', c: 'alt3', b: 'alt2', a: 'alt', original: 'now' }[h[1]] || 'alt2', h[2], h[3], (+h[4] || 1) - 1); return true; };
+  const parse = () => { const h = location.hash.split('/'); if (h[0] !== '#v') return false; setModel({ d: 'villa', e: 'alt4', c: 'alt3', b: 'alt2', a: 'alt', original: 'now' }[h[1]] || 'alt2', h[2], h[3], (+h[4] || 1) - 1); return true; };
 
   // ---- touch, mouse and keys
   let drag = null, engaged = false; const pts = new Map(), el = R.domElement; el.style.touchAction = 'none'; ctl.enableDamping = true; ctl.dampingFactor = .09; ctl.rotateSpeed = .75; ctl.zoomSpeed = .9; ctl.panSpeed = .8; ctl.enableZoom = false; ctl.screenSpacePanning = true;
