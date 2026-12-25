@@ -53,3 +53,4 @@
 .plan .pvt{fill:#fff;stroke:#1d3154}
 .tankz{fill:var(--p7);stroke:var(--ink)}
 .bsm{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+.plan .glsr{fill:var(--p7);stroke:var(--pool);stroke-width:1}

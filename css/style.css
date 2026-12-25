@@ -12,7 +12,7 @@ svg use{pointer-events:none}.ic{width:44px;height:44px;flex:none;display:grid;pl
 .top{position:sticky;top:0;z-index:30;height:var(--top);padding:0 max(8px,calc(var(--gut) - 10px)) 0 var(--gut);display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff}
 .brand{color:#fff;text-decoration:none;font-weight:600;font-size:18px;margin-right:auto;white-space:nowrap}
 .seg{display:flex;border:1px solid #ffffff5c;border-radius:8px;overflow:hidden}.seg button{min-height:38px;padding:0 14px;background:none;border:0;color:#fff;white-space:nowrap}.seg button+button{border-left:1px solid #ffffff5c}.seg button[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:600}
-@media(min-width:800px){.seg button[data-model=alt2]::after{content:": no basement"}.seg button[data-model=alt]::after{content:": with basement"}.seg button:not([data-model=now])::before{content:"Version "}}
+@media(min-width:800px){.seg button:not([data-model=now])::before{content:"Version "}}
 /* viewer */
 .viewer{height:calc(100vh - var(--top) - 46px);height:calc(100svh - var(--top) - 46px);min-height:430px;display:flex;flex-direction:column;background:var(--deep);color:#fff}
 #stage{position:relative;flex:1;overflow:hidden;background:#a9cbe4;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-3px}#stage canvas{display:block;position:absolute;inset:0;cursor:grab}#stage canvas:active{cursor:grabbing}
