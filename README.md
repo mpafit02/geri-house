@@ -1,2 +1,17 @@
-# geri-house
-Geri house: 3D model, floor plans and architecture details
+# Geri house
+
+Interactive 3D model, floor plans, architecture details and cost breakdown of a planned house in Geri, Nicosia.
+
+It is a static site with no build step and no outside requests. Open `index.html` through any web server.
+
+- `js/house.js`, `js/alt.js`, `js/alt2.js`: the house data for the original villa, version A and version B. The plans, the 3D model and the schedules are all drawn from it.
+- `js/scene.js`, `js/lux.js`: 3D model, materials, walking and camera.
+- `js/plans.js`, `js/costs.js`, `js/details.js`, `js/app.js`: plan viewer, costs, texts and page controls.
+- `js/cost-data.js`: the cost lines, encrypted. The page opens them with a password.
+- `downloads/`: PDF and DXF files.
+
+Links can point to a version, room and angle, for example `#v/b/ground/kitchen/2`.
+
+Concept design only. Sizes are estimated from photos and are not for construction.
+
+Uses three.js (MIT) and the Hanken Grotesk font (SIL Open Font License).

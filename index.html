@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Geri house: plans, 3D model and costs</title>
+<meta name="description" content="Walk through a planned 300 m² house in Geri, Nicosia: 3D model, floor plans, architecture details and cost breakdown.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d4350">
+<meta property="og:title" content="Geri house: plans, 3D model and costs"><meta property="og:description" content="Walk through the 3D model, floor plans, architecture details and cost breakdown."><meta property="og:type" content="website"><meta property="og:image" content="https://mpafit02.github.io/geri-house/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4350'/%3E%3Cpath d='M7 25V14l9-6 9 6v11h-6v-5a3 3 0 0 0-6 0v5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/plan.css"><link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('geri-light');if(t==='night')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.500z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600l1.4 1.400M17 17l1.4 1.400M5.6 18.400L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></symbol>
+</defs></svg>
+<header class="top"><a class="brand" href="#viewer">Geri house</a>
+<div class="seg" role="group" aria-label="House version"><button data-model="alt2" aria-label="Version B, no basement">B</button><button data-model="alt" aria-label="Version A, with basement">A</button><button data-model="now" aria-label="Original villa from the photos">Original</button></div>
+<button class="ic" id="share" aria-label="Share this view"><svg><use href="#i-share"/></svg></button></header>
+
+<main>
+<section class="viewer" id="viewer" aria-label="3D model">
+ <div id="stage" tabindex="0" role="application" aria-label="3D model. Arrow keys or W A S D move, drag looks around.">
+  <div id="wait"><p>Building the model…</p></div><div id="veil"></div>
+  <div class="ov tl"><div id="mini" hidden></div></div>
+  <div class="ov tr"><button class="ic" id="night" aria-label="Night view" aria-pressed="false"><svg><use href="#i-moon"/></svg></button><button class="ic" id="full" aria-label="Full screen" aria-pressed="false"><svg><use href="#i-full"/></svg></button><button class="ic" id="opt" aria-label="View options" aria-expanded="false" aria-controls="opts"><svg><use href="#i-set"/></svg></button></div>
+  <div class="opts" id="opts" hidden>
+   <label id="wallrow">Wall height <output id="cutv">1.5 m</output><input type="range" id="cut" min="0.6" max="2.8" step="0.1" value="1.5"></label>
+   <label class="chk" id="namesrow"><input type="checkbox" id="lab" checked> Room names</label>
+   <label class="chk"><input type="checkbox" id="turn"> Turn slowly</label>
+   <button class="txt" id="shot">Save a picture</button>
+  </div>
+  <div class="ov br"><button class="ic" id="zin" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button class="ic" id="zout" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button class="ic" id="reset" aria-label="Reset this view"><svg><use href="#i-reset"/></svg></button></div>
+  <div class="pad" id="pad" hidden aria-hidden="true"><i></i></div>
+  <button class="enter" id="enter" hidden></button><p class="tip" id="tip" role="status"></p>
+ </div>
+ <div class="dock">
+  <div class="now"><button class="ic" id="prev" aria-label="Previous angle"><svg><use href="#i-left"/></svg></button><div aria-live="polite"><b id="pname"></b><span id="pang"></span></div><button class="ic" id="next" aria-label="Next angle"><svg><use href="#i-right"/></svg></button></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Floor"></div>
+  <div class="chips" id="chips" role="group" aria-label="Room"></div>
+ </div>
+</section>
+
+<nav class="jump" aria-label="Page sections"><a href="#overview">Overview</a><a href="#plans">Plans</a><a href="#architecture">Architecture</a><a href="#costs">Costs</a><a href="#files">Files</a></nav>
+
+<section id="overview"><div class="head"><h1 id="vtitle"></h1><p id="vlead"></p></div>
+ <div class="facts" id="facts"></div>
+ <div class="tw" id="cmp"></div>
+ <h3>What is in it</h3><div class="feats" id="feats"></div></section>
+
+<section id="plans"><div class="head"><h2>Plans</h2><p>Every size is in metres. Pinch or use the buttons to zoom, and drag to move.</p></div>
+ <div class="bar"><div class="tabs lite" id="ptabs" role="group" aria-label="Drawing"></div></div>
+ <figure class="sheet" id="sheet"><div class="paper" id="paper" tabindex="0" role="region"></div>
+  <div class="ptool"><button class="ic" id="pin" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button class="ic" id="pout" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button class="ic" id="pfull" aria-label="Full screen plan" aria-pressed="false"><svg><use href="#i-full"/></svg></button></div></figure>
+ <p class="cap" id="pcap"></p><p><button class="btn" id="p3d">See this floor in 3D</button></p>
+ <div class="key" id="key"><span><i style="color:var(--tile)"></i>clear distance</span><span><i style="color:var(--pool)"></i>glass</span><span class="n"><i class="sq" style="background:var(--p5)"></i>walls added to the original</span><span class="n"><i style="color:var(--p5);border-top-style:dashed"></i>original walls left out</span><span class="n"><i style="color:var(--pool);border-top-style:dashed"></i>storage above</span><span class="n"><i class="sq" style="background:var(--p9)"></i>wood slats</span><span class="n"><i class="sq" style="background:var(--p10)"></i>mirror</span></div>
+ <details class="more"><summary>Room schedule</summary><div class="tw" id="rooms"></div></details></section>
+
+<section id="architecture"><div class="head"><h2>Architecture</h2><p>For the architect and engineers. This is a concept design. Sizes were estimated from photos of a similar villa, so treat every figure as a starting point.</p></div>
+ <div id="arch"></div></section>
+
+<section id="costs"><div class="head"><h2>Costs</h2><p id="clead"></p></div>
+ <div id="cost"></div></section>
+
+<section id="files"><div class="head"><h2>Files</h2><p>The same design, ready to open in other programs.</p></div><ul class="files" id="dl"></ul>
+ <h3>How far to trust it</h3><div class="feats"><div><b>Seen in photos</b><p>The two volumes, arches, window positions, open-plan layout, stair, kitchen, bedrooms, pool, outdoor kitchen and carport all come from photos of a villa used as reference.</p></div><div><b>Estimated</b><p>Every dimension. The overall size was set so the floors total the 217 m² and 29 m² in that villa's listing. Single rooms can be off by 0.3 to 0.5 m or more.</p></div><div><b>Assumed</b><p>The position on the plot, the direction it faces, and the garden around it. The site plan borrows its distances from the photos, not from a survey of the plot in Geri.</p></div></div></section>
+</main>
+<footer><p>Concept design for discussion. Not for construction or permits. An architect must draw measured plans for the real plot.</p></footer>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px">This page needs JavaScript to draw the model and plans.</p></noscript>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/Reflector.js"></script>
+<script src="js/house.js"></script><script src="js/alt.js"></script><script src="js/alt2.js"></script><script src="js/cost-data.js"></script>
+<script src="js/details.js"></script><script src="js/costs.js"></script><script src="js/plans.js"></script>
+<script src="js/lux.js"></script><script src="js/scene.js"></script><script src="js/app.js"></script>
+</body></html>
