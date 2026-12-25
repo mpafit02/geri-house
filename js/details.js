@@ -12,7 +12,7 @@ const loft3 = loftOf([[5.9, 9.95, 10.2, 13.18]]), F1 = n => n.toFixed(1);
 /* [title, text, versions, [floor, place, angle] for the 3D button] */
 const FEATS = [
   ['Fireplace in the middle', 'Glass on all four sides, 1.10 x 0.50 m, between the living room and the entrance hall. You see it from the front door, the sofa and the table. The sofa stays 0.90 m away and the hall passage is 1.15 m.', 'ab', ['ground', 'living', 1]],
-  ['98 inch TV wall and L sofa', 'The screen is 2.17 x 1.22 m on a wall of vertical wood slats. From the sofa your eyes are about 3.3 m away. The sofa is an L of 2.55 x 2.45 m.', 'ab', ['ground', 'living', 2]],
+  ['98 inch TV wall and L sofa', 'The screen is 2.17 x 1.22 m on a wall of vertical wood slats. From the sofa your eyes are about 3.6 m away. The corner sofa is an L of 3.00 x 2.65 m with six seats: five sit comfortably, six sit close. It leaves 0.90 m to the TV unit and 1.35 m to the dining chairs.', 'ab', ['ground', 'living', 2]],
   ['Games room and cinema, 34 m²', 'One L-shaped room at the rear. The 6 ft pool table has 1.49 m on both long sides and 1.60 to 1.75 m at the ends, so normal cues fit. Six seats face a 100 inch screen, and the bar has its own store.', 'b', ['ground', 'games-room-cinema', 0]],
   ['Cinema and games room, 22 m²', 'Six seats in two rows face a 100 inch screen, with a 6 ft pool table and a 2.30 m bar behind. There is 0.8 to 0.9 m around the table, so it needs short cues.', 'a', ['first', 'cinema-games', 0]],
   ['Gym, 15 m²', 'On the courtyard, with daylight and glass doors. You reach it through the games room, or across the courtyard from the side hall.', 'b', ['ground', 'gym', 0]],
@@ -23,6 +23,7 @@ const FEATS = [
   ['Bedrooms 4 and 5 downstairs', '11.6 and 15.4 m², sharing one bathroom. Bedroom 5 opens to a small courtyard.', 'a', ['ground', 'bedroom-5', 0]],
   ['Library in the study', 'Shelves from floor to ceiling on two walls, 2.70 and 1.80 m long.', 'b', ['ground', 'study', 0]],
   ['Library in the study', 'Shelves from floor to ceiling on two walls, 3.20 and 1.68 m long. That is room for about 1,000 books.', 'a', ['ground', 'study', 0]],
+  ['Laundry upstairs', 'Beside the bedrooms, 3.6 m². The washing machine and dryer stand side by side under one worktop, with 0.91 m free in front of the doors. The sink has its own counter, and there are cupboards above both.', 'ab', ['first', 'laundry', 0]],
   ['Loft storage', `${F1(loft3.a)} m² in three stores under the tiled roof, about ${loft3.v.toFixed(0)} m³. Clear height runs from ${m2(loftH(5.9))} m at the edge to ${m2(loftH(9.25))} m near the ridge.`, 'b', ['loft', 'loft', 0]],
   ['Loft storage', `${F1(loftSum.a)} m² in two stores under the tiled roof, about ${loftSum.v.toFixed(0)} m³. Clear height runs from ${m2(loftH(5.9))} m at the edge to ${m2(loftH(9.25))} m near the ridge.`, 'a', ['loft', 'loft', 0]],
   ['Mirrors, wood and art', 'Full-height mirrors in the hall, living room and bedrooms add depth. Vertical wood slats line the TV wall, the stair wall, the cinema and the bed walls. The pictures only mark sizes and places.', 'ab', ['ground', 'entrance-hall', 1]],

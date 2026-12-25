@@ -14,10 +14,16 @@ const LUX = (() => {
     sofa(w, d, B0, c, i) {
       const b = i.flip ? (u0, v0, u1, v1, ...r) => B0(w - u1, v0, w - u0, v1, ...r) : B0;
       b(.03, .03, w - .03, d - .03, .08, .3, 'boucle'); [[.1, .1], [w - .16, .1], [.1, d - .16], [w - .16, d - .16]].forEach(([u, v]) => b(u, v, u + .06, v + .06, 0, .08, 'black'));
-      const s = (w - .18) / 3; for (let k = 0; k < 3; k++) { b(.17 + k * s, .2, .165 + (k + 1) * s, d, .29, .47, 'boucle'); b(.17 + k * s, .05, .165 + (k + 1) * s, .28, .4, .84, 'boucle'); }
+      const s = i.corner ? (w - .17 - d) / 2 : (w - .18) / 3, e = i.corner ? [.17, .17 + s, .17 + 2 * s, w] : [0, 1, 2, 3].map(k => .17 + k * s); for (let k = 0; k < 3; k++) { b(e[k], .2, e[k + 1] - .005, d, .29, .47, 'boucle'); b(e[k], .05, e[k + 1] - .005, .28, .4, .84, 'boucle'); }
       b(0, 0, .17, d, .1, .62, 'boucle'); b(.24, .24, .66, .4, .48, .84, 'velvet'); b(.6, .28, .94, .42, .47, .76, 'cushion'); b(w - .5, .24, w - .08, .4, .48, .84, 'taupe');
     },
-    chaise(w, d, b) { b(.03, .03, w - .03, d - .03, .08, .3, 'boucle'); b(0, 0, w, d, .29, .47, 'boucle'); b(.1, .1, w * .5, d - .1, .465, .5, 'taupe'); },
+    chaise(w, d, b, c, i) {
+      if (i.wing) { // second arm of the corner sofa: three seats, and the back carries on behind the corner seat
+        b(.03, .03, w, d - .03, .08, .3, 'boucle'); [[.1, .1], [.1, d - .16]].forEach(([u, v]) => b(u, v, u + .06, v + .06, 0, .08, 'black')); const s = (w - .17) / 3; for (let k = 0; k < 3; k++) { b(.17 + k * s, .2, .165 + (k + 1) * s, d, .29, .47, 'boucle'); b(.17 + k * s, .05, .165 + (k + 1) * s, .28, .4, .8, 'boucle'); }
+        b(w, .05, w + .7, .28, .4, .8, 'boucle'); b(0, 0, .17, d, .1, .62, 'boucle'); b(.24, .24, .66, .4, .48, .82, 'taupe'); b(w - .3, .26, w + .14, .42, .48, .82, 'velvet'); return;
+      }
+      b(.03, .03, w - .03, d - .03, .08, .3, 'boucle'); b(0, 0, w, d, .29, .47, 'boucle'); b(.1, .1, w * .5, d - .1, .465, .5, 'taupe');
+    },
     arm(w, d, b, c, i) { const m = { tan: 'leather', plum: 'velvet', wicker: 'wicker', white: 'boucle', red: 'terracotta' }[i.c] || i.c; b(.05, .05, w - .05, d - .02, .16, .3, m); b(.09, .1, w - .09, d, .29, .44, m === 'wicker' ? 'cushion' : m); b(0, 0, w, .15, .18, .8, m); b(0, .06, .1, d - .05, .18, .6, m); b(w - .1, .06, w, d - .05, .18, .6, m); [[.07, .06], [w - .1, .06], [.07, d - .1], [w - .1, d - .1]].forEach(([u, v]) => b(u, v, u + .03, v + .03, 0, .17, 'black')); },
     chair(w, d, b, c, i) { const m = { brown: 'leather', wicker: 'wicker' }[i.c] || i.c; b(.02, .03, w - .02, d - .02, .42, .5, m); b(.03, 0, w - .03, .07, .5, .84, m); [[.05, .04], [w - .08, .04], [.05, d - .08], [w - .08, d - .08]].forEach(([u, v]) => b(u, v, u + .03, v + .03, 0, .42, 'black')); },
     table(w, d, b, c, i) {
@@ -32,6 +38,10 @@ const LUX = (() => {
       [.25, .5, .75].forEach(k => b(w * k - .003, d - .016, w * k + .003, d - .01, .1, .85, 'black')); [.22, .5, .78].forEach(k => { c(w * k, d / 2, .005, 2.02, 2.97, 'black'); c(w * k, d / 2, .11, 1.8, 2.02, 'brass'); c(w * k, d / 2, .095, 1.79, 1.8, 'led'); }); c(w * .62, d * .55, .16, .93, .99, 'clay'); [[.05, .02], [-.06, .03], [0, -.06]].forEach(([a, e]) => c(w * .62 + a, d * .55 + e, .045, .96, 1.04, 'terracotta'));
     },
     counter(w, d, b, c, i) {
+      if (i.duo) { // washing machine and dryer side by side, one worktop over both; the round doors are added in the scene
+        [0, 1].forEach(k => { const u = w / 2 - .63 + k * .64; b(u, .03, u + .62, d - .02, .02, .85, 'white'); b(u + .02, d - .021, u + .6, d - .012, .71, .83, 'cushion'); b(u + .05, d - .013, u + .2, d - .006, .735, .81, 'steel'); b(u + .34, d - .013, u + .56, d - .006, .745, .8, 'screen'); });
+        b(0, 0, w, d, .87, .91, 'marble'); b(0, 0, w, .015, .91, 1.45, 'marble'); b(0, 0, w, .34, 1.45, 2.3, 'oak'); b(w / 2 - .003, .34, w / 2 + .003, .344, 1.46, 2.29, 'walnut'); b(.02, .28, w - .02, .31, 1.438, 1.45, 'led'); [0, 1, 2].forEach(k => b(.12, .08, .5, .36, .91 + k * .055, .96 + k * .055, ['taupe', 'cushion', 'velvet'][k])); c(w - .16, .16, .05, .91, 1.12, 'clay'); return;
+      }
       const s0 = i.washer ? .62 : 0; b(s0 + .02, 0, w - .01, d - .07, 0, .09, 'black'); b(s0, 0, w, d - .02, .09, .87, 'fronts'); const n = Math.max(1, Math.round((w - s0) / .6)); for (let k = 1; k < n; k++) b(s0 + k * (w - s0) / n - .003, d - .021, s0 + k * (w - s0) / n + .003, d - .016, .1, .84, 'black'); b(s0, d - .021, w, d - .015, .835, .85, 'brass');
       if (i.washer) { b(.02, .02, .6, d - .03, 0, .85, 'cushion'); c(.31, d - .03, .001, 0, 0, 'grey'); }
       b(0, 0, w, d, .87, .91, 'marble'); b(0, 0, w, .015, .91, 1.45, 'marble'); if (i.sink) { const u = w * i.sink; b(u, .14, u + .45, d - .14, .905, .914, 'steel'); c(u + .22, .09, .013, .91, 1.2, 'brass'); b(u + .21, .09, u + .23, .26, 1.18, 1.2, 'brass'); }
