@@ -6,12 +6,12 @@
 <meta property="og:title" content="Geri house: plans, 3D model and costs"><meta property="og:description" content="Walk through the 3D model, floor plans, architecture details and cost breakdown."><meta property="og:type" content="website"><meta property="og:image" content="https://mpafit02.github.io/geri-house/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4350'/%3E%3Cpath d='M7 25V14l9-6 9 6v11h-6v-5a3 3 0 0 0-6 0v5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/plan.css?v=cd86e395"><link rel="stylesheet" href="css/style.css?v=cd86e395">
+<link rel="stylesheet" href="css/plan.css?v=477d5e90"><link rel="stylesheet" href="css/style.css?v=477d5e90">
 <script>try{var t=localStorage.getItem('geri-light');if(t==='night')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.500z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600l1.4 1.400M17 17l1.4 1.400M5.6 18.400L7 17M17 7l1.4-1.4"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></symbol>
@@ -20,8 +20,9 @@
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></symbol>
 </defs></svg>
 <header class="top"><a class="brand" href="#viewer">Geri<span> house</span></a>
-<div class="seg" role="group" aria-label="House version"><button data-model="alt" aria-label="Version A, with basement">A</button><button data-model="alt2" aria-label="Version B, no basement">B</button><button data-model="alt3" aria-label="Version C, larger living room, no cinema or games room">C</button><button data-model="villa" aria-label="Plan D, luxury villa with no budget limit">D</button><button data-model="alt4" aria-label="Version E, guest bedroom downstairs, study upstairs, hidden kitchen">E</button><button data-model="alt5" aria-label="Version F, version E enlarged with luxury ideas from plan D">F</button><button data-model="alt6" aria-label="Version F2, version F with at most 300 square metres inside">F2</button><button data-model="alt9" aria-label="Version F3, version F2 with the study downstairs, more storage and no olive court">F3</button><button data-model="alt10" aria-label="Version F4, F3 polished: larger study, storage room, plant room under the stairs">F4</button><button data-model="alt7" class="nm" aria-label="House E in the manner of Gaudí">Gaudí</button><button data-model="alt8" class="nm" aria-label="House E as a classic American farmhouse">American</button><button data-model="now" class="nm" aria-label="Original villa from the photos">Original</button></div>
-<button class="ic" id="share" aria-label="Share this view"><svg><use href="#i-share"/></svg></button></header>
+<button class="pick" id="pick" aria-expanded="false" aria-controls="houses"><b id="pkn"></b><span id="pkd"></span><i id="pka"></i><svg><use href="#i-down"/></svg></button>
+<button class="ic" id="share" aria-label="Share this view"><svg><use href="#i-share"/></svg></button>
+<div class="houses" id="houses" role="group" aria-label="House version" hidden></div></header>
 
 <main>
 <section class="viewer" id="viewer" aria-label="3D model">
@@ -39,9 +40,10 @@
   <div class="pad" id="pad" hidden aria-hidden="true"><i></i></div>
   <button class="enter" id="enter" hidden></button><p class="tip" id="tip" role="status"></p>
  </div>
- <div class="dock">
-  <div class="now"><button class="ic" id="prev" aria-label="Previous angle"><svg><use href="#i-left"/></svg></button><div aria-live="polite"><b id="pname"></b><span id="pang"></span></div><button class="ic" id="next" aria-label="Next angle"><svg><use href="#i-right"/></svg></button></div>
+ <div class="dock" id="dock">
+  <p class="now" aria-live="polite"><b id="pname"></b><span id="pang"></span></p>
   <div class="tabs" id="tabs" role="group" aria-label="Floor"></div>
+  <div class="step" id="step"><button class="ic" id="prev" aria-label="Previous angle"><svg><use href="#i-left"/></svg></button><span id="pcnt"></span><button class="ic" id="next" aria-label="Next angle"><svg><use href="#i-right"/></svg></button></div>
   <div class="chips" id="chips" role="group" aria-label="Room"></div>
  </div>
 </section>
@@ -74,7 +76,7 @@
 <div id="toast" role="status"></div>
 <noscript><p style="padding:20px">This page needs JavaScript to draw the model and plans.</p></noscript>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/Reflector.js"></script>
-<script src="js/house.js?v=cd86e395"></script><script src="js/alt.js?v=cd86e395"></script><script src="js/alt2.js?v=cd86e395"></script><script src="js/alt3.js?v=cd86e395"></script><script src="js/alt4.js?v=cd86e395"></script><script src="js/styles.js?v=cd86e395"></script><script src="js/villa-d.js?v=cd86e395"></script><script src="js/villa-f.js?v=cd86e395"></script><script src="js/villa-f2.js?v=cd86e395"></script><script src="js/villa-f3.js?v=cd86e395"></script><script src="js/villa-f4.js?v=cd86e395"></script><script src="js/cost-data.js?v=cd86e395"></script>
-<script src="js/details.js?v=cd86e395"></script><script src="js/costs.js?v=cd86e395"></script><script src="js/plans.js?v=cd86e395"></script>
-<script src="js/lux.js?v=cd86e395"></script><script src="js/villa-d-scene.js?v=cd86e395"></script><script src="js/villa-f-scene.js?v=cd86e395"></script><script src="js/styles-scene.js?v=cd86e395"></script><script src="js/scene.js?v=cd86e395"></script><script src="js/app.js?v=cd86e395"></script>
+<script src="js/house.js?v=477d5e90"></script><script src="js/alt.js?v=477d5e90"></script><script src="js/alt2.js?v=477d5e90"></script><script src="js/alt3.js?v=477d5e90"></script><script src="js/alt4.js?v=477d5e90"></script><script src="js/styles.js?v=477d5e90"></script><script src="js/villa-d.js?v=477d5e90"></script><script src="js/villa-f.js?v=477d5e90"></script><script src="js/villa-f2.js?v=477d5e90"></script><script src="js/villa-f3.js?v=477d5e90"></script><script src="js/villa-f4.js?v=477d5e90"></script><script src="js/cost-data.js?v=477d5e90"></script>
+<script src="js/details.js?v=477d5e90"></script><script src="js/costs.js?v=477d5e90"></script><script src="js/plans.js?v=477d5e90"></script>
+<script src="js/lux.js?v=477d5e90"></script><script src="js/villa-d-scene.js?v=477d5e90"></script><script src="js/villa-f-scene.js?v=477d5e90"></script><script src="js/styles-scene.js?v=477d5e90"></script><script src="js/scene.js?v=477d5e90"></script><script src="js/app.js?v=477d5e90"></script>
 </body></html>
