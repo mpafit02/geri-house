@@ -186,11 +186,11 @@ const PARTS_D = {
 Object.assign(PARTS_D, {
   bbqbar(w, d, b, c) { b(0, 0, w, d, 0, .9, 'stonetop', 1); [.8, 1.7, 2.6, 3.4].forEach(u => c(u, d + .3, .18, 0, .7, 'black')); }, bbqtop(w, d, b) { b(0, 0, w, d, 0, .9, 'stonetop', 1); b(.25, .1, .75, .53, .9, .91, 'steel', 1); },
   bbqgas(w, d, b, c) { b(0, 0, w, d, 0, .9, 'steel', 1); b(.02, .03, w - .32, d - .08, .9, 1.4, 'steel', 1); c(w - .15, d / 2, .08, .9, .95, 'black'); for (let k = 0; k < 6; k++) c(k < 5 ? .12 + k * .215 : w - .15, d + .03, .03, .7, .75, 'steel'); }, bbqegg(w, d, b, c) { c(w / 2, d / 2 - .01, .345, .9, .92, 'black'); c(w / 2, d / 2 - .01, .31, .9, 1.5, 'glaze'); c(w / 2, d / 2 - .01, .08, 1.5, 1.55, 'black'); },
-  shower2(w, d, b, c) { // walk-in shower for two: u runs along the wall, the open end is at u 0
+  shower2(w, d, b, c, i) { // walk-in shower for two: u runs along the wall, the open end is at u 0
     b(0, 0, w, d, 0, .02, 'travertine', 1); b(0, 0, w, .014, .02, 2.6, 'marble'); b(0, 0, .012, d, .02, 2.6, 'marble'); b(w - .012, 0, w, d, .02, 2.6, 'marble'); b(.08, .05, w - .08, .1, .02, .024, 'black');
     b(.7, d - .014, w - .012, d - .004, .02, 2.2, 'glass', 1); b(.69, d - .02, .705, d + .002, .02, 2.2, 'brass'); b(.69, d - .02, w - .012, d + .002, 2.2, 2.215, 'brass'); b(.69, .014, .702, d, 2.2, 2.212, 'brass');
     b(.62, .014, 1.72, .018, 1.28, 1.58, 'walnut'); b(.62, .016, 1.72, .022, 1.555, 1.565, 'led'); [.7, .79, 1.4, 1.5].forEach((u, k) => c(u, .055, .028, 1.285, 1.46 - k % 2 * .05, k % 2 ? 'clay' : 'bot1', 0));
-    [.78, 1.54].forEach(u => { b(u - .012, .014, u + .012, d * .5, 2.18, 2.2, 'brass'); c(u, d * .5, .15, 2.145, 2.175, 'brass'); c(u, .03, .04, 1.08, 1.12, 'brass', 0); b(u - .07, .014, u + .07, .05, 1.04, 1.07, 'brass'); c(u + .2, .045, .011, .95, 1.95, 'brass', 0); c(u + .2, .075, .045, 1.88, 1.91, 'brass', 0); });
+    (i.n === 1 ? [1.16] : [.78, 1.54]).forEach(u => { b(u - .012, .014, u + .012, d * .5, 2.18, 2.2, 'brass'); c(u, d * .5, .15, 2.145, 2.175, 'brass'); c(u, .03, .04, 1.08, 1.12, 'brass', 0); b(u - .07, .014, u + .07, .05, 1.04, 1.07, 'brass'); c(u + .2, .045, .011, .95, 1.95, 'brass', 0); c(u + .2, .075, .045, 1.88, 1.91, 'brass', 0); });
   },
   display(w, d, b, c) { // glass cabinet to the ceiling with lit shelves and small invented vinyl figures
     b(0, 0, w, d, 0, .52, 'walnut', 1); [1, 2, 3].forEach(k => b(k * w / 4 - .003, d, k * w / 4 + .003, d + .003, .04, .5, 'black')); b(0, 0, w, .015, .52, 2.92, 'felt'); b(0, 0, .02, d, .52, 2.92, 'walnut'); b(w - .02, 0, w, d, .52, 2.92, 'walnut'); b(0, 0, w, d, 2.9, 2.95, 'walnut');
