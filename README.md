@@ -4,7 +4,7 @@ Interactive 3D model, floor plans, architecture details and cost breakdown of a 
 
 It is a static site with no build step and no outside requests. Open `index.html` through any web server.
 
-- `js/house.js`, `js/alt.js`, `js/alt2.js`, `js/alt3.js`, `js/alt4.js`, `js/villa-f.js`, `js/villa-f2.js`, `js/villa-f3.js`, `js/villa-d.js`: the house data for the original villa, versions A, B, C, E, F, F2 and F3, and plan D. `js/styles.js` turns version E into the Gaudí and American houses, and `js/styles-scene.js` holds their roofs, columns and finishes. The plans, the 3D model and the schedules are all drawn from it.
+- `js/house.js`, `js/alt.js`, `js/alt2.js`, `js/alt3.js`, `js/alt4.js`, `js/villa-f.js`, `js/villa-f2.js`, `js/villa-f3.js`, `js/villa-f4.js`, `js/villa-d.js`: the house data for the original villa, versions A, B, C, E, F, F2, F3 and F4, and plan D. `js/styles.js` turns version E into the Gaudí and American houses, and `js/styles-scene.js` holds their roofs, columns and finishes. The plans, the 3D model and the schedules are all drawn from it.
 - `js/alt3.js` also holds the light strips of version C. The 3D view, the lighting plans and the lighting table read the same list.
 - `js/scene.js`, `js/villa-d-scene.js`, `js/lux.js`: 3D model, materials, walking and camera.
 - `js/plans.js`, `js/costs.js`, `js/details.js`, `js/app.js`: plan viewer, costs, texts and page controls.
