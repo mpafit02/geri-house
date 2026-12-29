@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461401.083298611
+2461404.6419097222
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461401.083298611
+2461404.6419097222
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-337
+33A
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{17AF882A-0E50-4ECF-AB37-6E27AD2D882B}
+{4E57A108-87AA-41AC-A42A-BF7EC492536F}
   9
 $VERSIONGUID
   2
-{FA7EDCE0-ABE6-4429-A763-ECE4569333D4}
+{780E953B-C71D-4076-BF8F-6438EAC9D58A}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -3325,7 +3325,7 @@ ACAD
   0
 APPID
   5
-334
+337
 330
 3
 100
@@ -3339,7 +3339,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-335
+338
 330
 3
 100
@@ -24337,7 +24337,7 @@ AcDbPolyline
  20
 9.9
   0
-TEXT
+LWPOLYLINE
   5
 313
 330
@@ -24345,31 +24345,33 @@ TEXT
 100
 AcDbEntity
   8
-TITLES
+SITE
 100
-AcDbText
- 10
-128.0
- 20
--32.0
- 30
-0.0
- 40
-0.8
-  1
-SITE (SHAPE OF THE PLOT ASSUMED, 57 x 52.7 m)
- 72
+AcDbPolyline
+ 90
+5
+ 70
 1
- 11
-128.0
- 21
--32.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 10
+97.9
+ 20
+22.6
+ 10
+140.88
+ 20
+22.53
+ 10
+141.95
+ 20
+-20.31
+ 10
+145.37
+ 20
+-63.01
+ 10
+114.23
+ 20
+-59.86
   0
 LWPOLYLINE
   5
@@ -24387,23 +24389,23 @@ AcDbPolyline
  70
 1
  10
-100.0
+100.23
  20
--29.4
+-48.86
  10
-157.0
+101.23
  20
--29.4
+-53.46
  10
-157.0
+100.23
  20
-23.3
+-52.66
  10
-100.0
+99.23
  20
-23.3
+-53.46
   0
-LWPOLYLINE
+TEXT
   5
 315
 330
@@ -24411,31 +24413,33 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-SITE
+TEXT
 100
-AcDbPolyline
- 90
-4
- 70
+AcDbText
+ 10
+100.23
+ 20
+-47.86
+ 30
+0.0
+ 40
+0.6
+  1
+NORTH
+ 72
 1
- 10
-113.6
- 20
--10.6
- 10
-139.4
- 20
--10.6
- 10
-139.4
- 20
+ 11
+100.23
+ 21
+-47.86
+ 31
 0.0
- 10
-113.6
- 20
-0.0
+100
+AcDbText
+ 73
+2
   0
-LWPOLYLINE
+TEXT
   5
 316
 330
@@ -24443,31 +24447,33 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-SITE
+TEXT
 100
-AcDbPolyline
- 90
-4
- 70
+AcDbText
+ 10
+95.9
+ 20
+-8.0
+ 30
+0.0
+ 40
+0.6
+  1
+Road side
+ 72
 1
- 10
-124.9
- 20
-10.6
- 10
-131.5
- 20
-10.6
- 10
-131.5
- 20
-18.7
- 10
-124.9
- 20
-18.7
+ 11
+95.9
+ 21
+-8.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
   0
-LWPOLYLINE
+TEXT
   5
 317
 330
@@ -24475,6 +24481,40 @@ LWPOLYLINE
 100
 AcDbEntity
   8
+TITLES
+100
+AcDbText
+ 10
+128.0
+ 20
+-66.0
+ 30
+0.0
+ 40
+0.8
+  1
+SITE (PLOT FROM THE LAND REGISTRY MAP, NOT SURVEYED)
+ 72
+1
+ 11
+128.0
+ 21
+-66.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+318
+330
+17
+100
+AcDbEntity
+  8
 SITE
 100
 AcDbPolyline
@@ -24483,55 +24523,21 @@ AcDbPolyline
  70
 1
  10
-100.0
+113.6
  20
-18.7
+-10.6
  10
-131.5
+139.4
  20
-18.7
+-10.6
  10
-131.5
+139.4
  20
-20.3
- 10
-100.0
- 20
-20.3
-  0
-TEXT
-  5
-318
-330
-17
-100
-AcDbEntity
-  8
-TEXT
-100
-AcDbText
- 10
-115.75
- 20
-19.5
- 30
 0.0
- 40
-0.5
-  1
-Walk to the front door
- 72
-1
- 11
-115.75
- 21
-19.5
- 31
+ 10
+113.6
+ 20
 0.0
-100
-AcDbText
- 73
-2
   0
 LWPOLYLINE
   5
@@ -24549,21 +24555,21 @@ AcDbPolyline
  70
 1
  10
-112.4
+124.9
  20
-12.4
+10.6
+ 10
+131.5
+ 20
+10.6
+ 10
+131.5
+ 20
+18.7
  10
 124.9
  20
-12.4
- 10
-124.9
- 20
-14.2
- 10
-112.4
- 20
-14.2
+18.7
   0
 LWPOLYLINE
   5
@@ -24581,21 +24587,21 @@ AcDbPolyline
  70
 1
  10
-100.0
+98.4
  20
-11.9
+18.7
  10
-105.4
+131.5
  20
-11.9
+18.7
  10
-105.4
+131.5
  20
-17.6
+20.3
  10
-100.0
+98.4
  20
-17.6
+20.3
   0
 TEXT
   5
@@ -24609,21 +24615,21 @@ TEXT
 100
 AcDbText
  10
-102.7
+114.95
  20
-14.75
+19.5
  30
 0.0
  40
 0.5
   1
-Drive
+Walk to the front door
  72
 1
  11
-102.7
+114.95
  21
-14.75
+19.5
  31
 0.0
 100
@@ -24647,6 +24653,104 @@ AcDbPolyline
  70
 1
  10
+112.4
+ 20
+12.4
+ 10
+124.9
+ 20
+12.4
+ 10
+124.9
+ 20
+14.2
+ 10
+112.4
+ 20
+14.2
+  0
+LWPOLYLINE
+  5
+31D
+330
+17
+100
+AcDbEntity
+  8
+SITE
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+99.4
+ 20
+11.9
+ 10
+105.4
+ 20
+11.9
+ 10
+105.4
+ 20
+17.6
+ 10
+99.4
+ 20
+17.6
+  0
+TEXT
+  5
+31E
+330
+17
+100
+AcDbEntity
+  8
+TEXT
+100
+AcDbText
+ 10
+102.4
+ 20
+14.75
+ 30
+0.0
+ 40
+0.5
+  1
+Drive
+ 72
+1
+ 11
+102.4
+ 21
+14.75
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+31F
+330
+17
+100
+AcDbEntity
+  8
+SITE
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
 122.6
  20
 -8.9
@@ -24665,7 +24769,7 @@ AcDbPolyline
   0
 TEXT
   5
-31D
+320
 330
 17
 100
@@ -24699,7 +24803,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-31E
+321
 330
 17
 100
@@ -24731,7 +24835,7 @@ AcDbPolyline
   0
 TEXT
   5
-31F
+322
 330
 17
 100
@@ -24765,7 +24869,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-320
+323
 330
 17
 100
@@ -24797,7 +24901,7 @@ AcDbPolyline
   0
 TEXT
   5
-321
+324
 330
 17
 100
@@ -24831,7 +24935,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-322
+325
 330
 17
 100
@@ -24863,7 +24967,7 @@ AcDbPolyline
   0
 TEXT
   5
-323
+326
 330
 17
 100
@@ -24897,7 +25001,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-324
+327
 330
 17
 100
@@ -24929,7 +25033,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-325
+328
 330
 17
 100
@@ -24961,7 +25065,7 @@ AcDbPolyline
   0
 TEXT
   5
-326
+329
 330
 17
 100
@@ -24995,7 +25099,7 @@ AcDbText
   0
 TEXT
   5
-327
+32A
 330
 17
 100
@@ -25025,7 +25129,7 @@ AcDbText
   0
 CIRCLE
   5
-328
+32B
 330
 17
 100
@@ -25045,7 +25149,7 @@ AcDbCircle
   0
 TEXT
   5
-329
+32C
 330
 17
 100
@@ -25079,7 +25183,7 @@ AcDbText
   0
 CIRCLE
   5
-32A
+32D
 330
 17
 100
@@ -25099,7 +25203,7 @@ AcDbCircle
   0
 TEXT
   5
-32B
+32E
 330
 17
 100
@@ -25133,7 +25237,7 @@ AcDbText
   0
 CIRCLE
   5
-32C
+32F
 330
 17
 100
@@ -25153,7 +25257,7 @@ AcDbCircle
   0
 TEXT
   5
-32D
+330
 330
 17
 100
@@ -25187,7 +25291,7 @@ AcDbText
   0
 CIRCLE
   5
-32E
+331
 330
 17
 100
@@ -25207,7 +25311,7 @@ AcDbCircle
   0
 TEXT
   5
-32F
+332
 330
 17
 100
@@ -25241,7 +25345,7 @@ AcDbText
   0
 CIRCLE
   5
-330
+333
 330
 17
 100
@@ -25261,7 +25365,7 @@ AcDbCircle
   0
 TEXT
   5
-331
+334
 330
 17
 100
@@ -25295,7 +25399,7 @@ AcDbText
   0
 CIRCLE
   5
-332
+335
 330
 17
 100
@@ -25315,7 +25419,7 @@ AcDbCircle
   0
 TEXT
   5
-333
+336
 330
 17
 100
@@ -26437,7 +26541,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-336
+339
   0
 DICTIONARYVAR
   5
@@ -26449,7 +26553,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-25T23:59:57.373224+00:00
+1.4.5 @ 2026-12-29T13:24:21.103973+00:00
   0
 VISUALSTYLE
   5
@@ -27153,7 +27257,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-336
+339
 330
 2D
 100
@@ -27161,7 +27265,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-25T23:59:57.390839+00:00
+1.4.5 @ 2026-12-29T13:24:21.143475+00:00
   0
 ENDSEC
   0
