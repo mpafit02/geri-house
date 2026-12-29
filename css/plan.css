@@ -28,7 +28,7 @@
 .plan [text-anchor=start]{text-anchor:start}
 .b1{fill:var(--ink)}
 .b0{fill:var(--bg);stroke:var(--ink);stroke-width:.6}
-.lawn{fill:var(--p0)}
+.lawn{fill:var(--p0)}.dry{fill:#e9e2c8}.road{fill:#d5d2cb}.edge{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:14 5}.north{fill:#fff;stroke:var(--pool);stroke-width:1.5}.nfill{fill:var(--pool)}
 .deck{fill:var(--p1)}
 .water{fill:var(--p2)}
 .flat{fill:var(--p3);stroke:var(--ink)}
@@ -72,3 +72,15 @@
 
 .stcol{fill:#c98a00;stroke:#172322;stroke-width:1}
 .stline{fill:none;stroke:#c98a00;stroke-width:3}
+
+.cool .fu,.cool .slat,.cool .mir,.cool .artp,.cool .st,.cool .sto,.cool .rug{opacity:.4}
+.acw{fill:#1c86c7;stroke:#fff;stroke-width:1}
+.acd{fill:#1c86c733;stroke:#1c86c7;stroke-width:2;stroke-dasharray:6 4}
+.acr{fill:none;stroke:#1c86c7;stroke-width:1.2;stroke-dasharray:3 3}
+.air{fill:none;stroke:#1c86c7;stroke-width:1.8;stroke-linecap:round}
+.acp{fill:none;stroke:#c98a00;stroke-width:2;stroke-dasharray:7 4}
+.aco{fill:#55625f;stroke:#fff;stroke-width:1}.acf{fill:none;stroke:#fff;stroke-width:1.5}
+.acfan{fill:none;stroke:var(--mute,#66716f);stroke-width:1.2}
+.plan .acn{font-size:12.5px;font-weight:700;fill:#0d5f93;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.plan .acs{font-size:11px;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
+:root[data-theme=dark] .plan .acn{fill:#7cc4f0}
