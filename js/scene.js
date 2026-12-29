@@ -53,7 +53,7 @@
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, i.h - .05), artM[k]), [x, y] = place(i, w / 2 + .025, .046); m.rotation.y = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[i.f]; m.position.set(x, base + .012 + i.z + i.h / 2, -y); return m;
   }
   const P2 = (k, c, o = {}) => M[k] = new THREE.MeshStandardMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), roughness: .7, ...o }), PT = (k, map, r, o = {}) => M[k] = new THREE.MeshStandardMaterial({ map, roughness: r, ...o });
-  M.plaster.roughness = .95; M.plaster.envMapIntensity = .75; PT('oak', grain('#ac8960', '84,58,32', '240,214,178'), .55); PT('walnut', grain('#5e4532', '30,20,12', '170,134,100'), .45); PT('marble', veins('#f1eeea', '118,112,108', 11, 2.1, 1.6), .16); PT('travertine', trav, .5); PT('stonetop', trav, .5);
+  M.plaster.roughness = .95; M.plaster.envMapIntensity = .75; PT('oak', grain('#ac8960', '84,58,32', '240,214,178'), .55); PT('walnut', grain('#5e4532', '30,20,12', '170,134,100'), .45); PT('slatw', grain('#8a6242', '52,32,18', '205,165,125'), .5); PT('deskw', grain('#76523a', '44,28,18', '190,150,112'), .42); PT('marble', veins('#f1eeea', '118,112,108', 11, 2.1, 1.6), .16); PT('travertine', trav, .5); PT('stonetop', trav, .5);
   { const f = cloth('#ddd4c5', 1.3); PT('boucle', f, 1, { bumpMap: f, bumpScale: .0025 }); } PT('cushion', cloth('#ebe5da', .5), .95); PT('duvet', cloth('#cfc3b1', .6), 1); PT('taupe', cloth('#a18f7d'), 1); PT('velvet', cloth('#56614f', .7), .85); PT('cinered', cloth('#6d1c22', .5), .9); PT('baize', cloth('#1d5c48', .4), 1); ['#3f6b3a', '#8a4a1c', '#1f2d3a'].forEach((c, k) => P2('bot' + (k + 1), c, { roughness: .12, metalness: .1 })); PT('terracotta', cloth('#b06a4a'), 1); PT('leather', cloth('#74492e', .25), .48);
   P2('brass', '#c99f5c', { metalness: .9, roughness: .28 }); P2('steel', '#b9bcbf', { metalness: .9, roughness: .3 }); P2('hood', '#2a2c2e', { metalness: .55, roughness: .42 }); P2('black', '#24262a', { roughness: .5 }); P2('felt', '#2b2622', { roughness: 1 }); P2('fronts', '#d8d0c3', { roughness: .42 }); P2('lacquer', '#ece6dc', { roughness: .5 }); P2('clay', '#cdbba4', { roughness: .95 }); P2('skirt', '#f6f3ee', { roughness: .5 }); P2('ceil', '#f7f4ef', { roughness: 1, emissive: 0x2b2824 }); M.ceil.shadowSide = 0; P2('screen', '#0c0e11', { roughness: .08, metalness: .2 }); P2('curtain', '#ece5d9', { roughness: 1, emissive: 0x2a2620 });
   ['#7a3b32', '#e6dccb', '#3f4f5c', '#c7a26b', '#58664f', '#d8cfc2', '#8c6a4d', '#2f3338'].forEach((c, i) => P2('b' + (i + 1), c, { roughness: .8 }));
@@ -151,7 +151,7 @@
       solid(c, hi, 0, H);
     });
   }
-  const NOSH = new Set(['rug', 'slats', 'mirror', 'mirrorwall', 'flue', 'ladder', 'screenw', 'solar', 'tankw', 'cylinder', 'boxes', 'hatch', 'art', 'stack', 'acwall', 'acgrille', 'acreturn', 'cfan']);
+  const NOSH = new Set(['rug', 'slats', 'mirror', 'mirrorwall', 'flue', 'ladder', 'screenw', 'solar', 'tankw', 'cylinder', 'boxes', 'hatch', 'art', 'stack', 'acwall', 'acgrille', 'acreturn', 'cfan', 'cdesk']);
   let lampsOnly = 0; const HUNG = new Set(['halo', 'dtable', 'table', 'island', 'isle', 'cord', 'pooltable']);
   function furnish(B, items, base0, cut0) {
     items.forEach(i => {
@@ -163,6 +163,7 @@
       ((alt300() && LUX(i)) || parts(i)).forEach(p => {
         if (lampsOnly ? (lampsOnly > 0) !== !!hangs(p) : !close && (cut < 3 || (i.tall && cut < 6.6)) && (hangs(p) || (HUNG.has(i.t) && p[4] >= 1.8))) return; // no lamps in the air when the ceiling is cut away
         if (p.c) { if (p.z[0] >= cut) return; const [x, y] = place(i, p.c[0], p.c[1]); if (p.m === 'leaf') { const zc = base + (p.z[0] + p.z[1]) / 2, R0 = p.c[2] * 1.25; for (let k = 0; k < 6; k++) { const a = rnd() * 6.3; B.rod(M.trunk, [x, y, base + p.z[0] - .1], [x + Math.cos(a) * R0 * .7, y + Math.sin(a) * R0 * .7, zc + .08 + rnd() * .1], .004, 4); } for (let k = 0; k < 40; k++) { const a = rnd() * 6.3, e = Math.sqrt(rnd()) * R0; B.ball(k % 3 ? M.leaf : M.olive, x + Math.cos(a) * e, y + Math.sin(a) * e, zc + (rnd() - .35) * .3 * (1.2 - e / R0 * .6), .045, .012 + rnd() * .012, .022, 1); } } else if (p.ball) B.ball(M[p.m], x, y, base + (p.z[0] + p.z[1]) / 2, p.c[2], p.c[2], p.c[2], 2); else B.cyl(M[p.m], x, y, base + p.z[0], base + Math.min(cut, p.z[1]), p.c[2]); }
+        else if (p.poly) { if (p.z[0] >= cut) return; const e = p.bv || 0, g = new THREE.ExtrudeGeometry(new THREE.Shape(p.poly.map(q => new THREE.Vector2(...place(i, ...q)))), { depth: Math.min(cut, p.z[1]) - p.z[0] - 2 * e, bevelEnabled: !!e, bevelThickness: e, bevelSize: e, bevelOffset: -e, bevelSegments: 3, curveSegments: 4 }); g.rotateX(-Math.PI / 2); g.translate(0, base + p.z[0] + e + .012, 0); B.add(M[p.m], g); }
         else { if (p[4] >= cut) return; const [a, b, c, d] = span(i, p); (SOFT.has(p[6]) && p[5] <= cut ? B.soft : B.box)(M[p[6]], a, b, base + p[4] + .012, c, d, base + Math.min(cut, p[5]) + .012); }
       });
       if (alt300() && i.t === 'fire360') hearth(B, i, base); if (i.t === 'firefront') hearth(B, { ...i, y0: (i.y0 + i.y1) / 2 - .55 }, base + .02);
@@ -325,10 +326,10 @@
   const band = soft(16, 128, (x, y) => (1 - Math.abs(y * 2 - 1)) ** 2.4), stripM = addM(band, '#ffc27a', .42), stripA = addM(band, '#5fe0ee', .25), spotM = addM(disc, '#ffd9a4', .12); [stripM, stripA].forEach(m => m.side = 2);
   function strips(list, base, top, B, G) {
     const run = new Map(), quad = (m, a, b, c, d) => { const q = run.get(m) || run.set(m, []).get(m); q.push(a, b, c, b, d, c); };
-    list.forEach(({ k, p: [x0, y0, x1, y1], z }) => {
+    list.forEach(({ k, p: [x0, y0, x1, y1], z, g: gl }) => {
       if (z > top) return; const hz = y0 === y1, h = .009, e = .3, m = k === 'pool' ? stripA : stripM, W = (a, b, c) => [a, base + c, -b];
       k === 'wall' || k === 'pool' ? 0 : B.box(M.led, x0 - (hz ? 0 : h), y0 - (hz ? h : 0), base + z - .006, x1 + (hz ? 0 : h), y1 + (hz ? h : 0), base + z + .004);
-      if (k === 'shelf') return; if (k === 'wall') { const g = .62, o = .004; hz ? quad(m, W(x0 - .1, y0 - o, z - g), W(x1 + .1, y0 - o, z - g), W(x0 - .1, y0 - o, z + g), W(x1 + .1, y0 - o, z + g)) : quad(m, W(x0 + (x0 > 9 ? -o : o), y0 - .25, z - g * 1.5), W(x0 + (x0 > 9 ? -o : o), y1 + .25, z - g * 1.5), W(x0 + (x0 > 9 ? -o : o), y0 - .25, z + g * 1.5), W(x0 + (x0 > 9 ? -o : o), y1 + .25, z + g * 1.5)); return; }
+      if (k === 'shelf') return; if (k === 'wall' && gl) { const q = (z0, z1) => hz ? quad(m, W(x0, y0, z0), W(x1, y0, z0), W(x0, y0, z1), W(x1, y0, z1)) : quad(m, W(x0, y0, z0), W(x0, y1, z0), W(x0, y0, z1), W(x0, y1, z1)); q(z - gl, z + gl); return; } if (k === 'wall') { const g = .62, o = .004; hz ? quad(m, W(x0 - .1, y0 - o, z - g), W(x1 + .1, y0 - o, z - g), W(x0 - .1, y0 - o, z + g), W(x1 + .1, y0 - o, z + g)) : quad(m, W(x0 + (x0 > 9 ? -o : o), y0 - .25, z - g * 1.5), W(x0 + (x0 > 9 ? -o : o), y1 + .25, z - g * 1.5), W(x0 + (x0 > 9 ? -o : o), y0 - .25, z + g * 1.5), W(x0 + (x0 > 9 ? -o : o), y1 + .25, z + g * 1.5)); return; }
       const w = k === 'cove' ? .42 : k === 'pool' ? .7 : .38, zz = k === 'cove' ? z - .014 : k === 'pool' ? z : Math.max(.045, Math.min(z - .05, .05)); // cove lights the ceiling, low lights the floor
       hz ? quad(m, W(x0 - .05, y0 - w, zz), W(x1 + .05, y0 - w, zz), W(x0 - .05, y0 + w, zz), W(x1 + .05, y0 + w, zz)) : quad(m, W(x0 - w, y0 - .05, zz), W(x0 - w, y1 + .05, zz), W(x0 + w, y0 - .05, zz), W(x0 + w, y1 + .05, zz));
     });

@@ -186,7 +186,7 @@ const area = r => (r[2] - r[0]) * (r[3] - r[1]);
 function parts(i) {
   const flip = i.f === 'e' || i.f === 'w', w = flip ? i.y1 - i.y0 : i.x1 - i.x0, d = flip ? i.x1 - i.x0 : i.y1 - i.y0, c = i.c, P = [];
   const b = (...a) => P.push(a), cy = (u, v, r, z0, z1, m, plan = 1) => P.push({ c: [u, v, r], z: [z0, z1], m, plan });
-  if (typeof PARTS_D === 'object' && PARTS_D[i.t]) { PARTS_D[i.t](w, d, b, cy, i, (u, v, r, z, m) => P.push({ c: [u, v, r], z: [z - r, z + r], m, ball: 1 })); return P; }
+  if (typeof PARTS_D === 'object' && PARTS_D[i.t]) { PARTS_D[i.t](w, d, b, cy, ['cdesk', 'ochair'].includes(i.t) ? { ...i, put: p => P.push(p) } : i, (u, v, r, z, m) => P.push({ c: [u, v, r], z: [z - r, z + r], m, ball: 1 })); return P; }
   const legs = (z, m, s = .05) => [[.02, .02], [w - .02 - s, .02], [.02, d - .02 - s], [w - .02 - s, d - .02 - s]].forEach(([u, v]) => b(u, v, u + s, v + s, 0, z, m));
   ({
     bed() {
@@ -277,6 +277,7 @@ function planSVG(key, H = HOUSE) {
   const thin = ['slats', 'mirror', 'mirrorwall', 'art']; const nofu = ['halo', 'cord'];
   F.items.filter(i => !thin.includes(i.t) && !nofu.includes(i.t)).forEach(i => parts(i).forEach(p => {
     if (p.c) { if (!p.plan) return; const [x, y] = place(i, p.c[0], p.c[1]); o.push(`<circle class="fu" cx="${X(x)}" cy="${Y(y)}" r="${r1(p.c[2] * S)}"/>`); }
+    else if (p.poly) { if (p.plan) o.push(`<path class="fu" d="M${p.poly.map(q => { const [x, y] = place(i, ...q); return X(x) + ' ' + Y(y); }).join('L')}Z"/>`); }
     else if (p[7]) rect(span(i, p), i.t === 'rug' ? 'rug' : i.t === 'slats' ? 'slat' : i.t === 'mirror' || i.t === 'mirrorwall' || (i.mir && p[6] === 'black') ? 'mir' : 'fu', `rx="${['table', 'coffee', 'arm', 'bed', 'tub'].includes(i.t) ? 5 : 1}"`);
   }));
   if (F.bst) { // stair to the basement
