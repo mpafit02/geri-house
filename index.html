@@ -6,7 +6,7 @@
 <meta property="og:title" content="Geri house: plans, 3D model and costs"><meta property="og:description" content="Walk through the 3D model, floor plans, architecture details and cost breakdown."><meta property="og:type" content="website"><meta property="og:image" content="https://mpafit02.github.io/geri-house/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4350'/%3E%3Cpath d='M7 25V14l9-6 9 6v11h-6v-5a3 3 0 0 0-6 0v5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/plan.css?v=9045a2dc"><link rel="stylesheet" href="css/style.css?v=9045a2dc">
+<link rel="stylesheet" href="css/plan.css?v=dad561cb"><link rel="stylesheet" href="css/style.css?v=dad561cb">
 <script>try{var t=localStorage.getItem('geri-light');if(t==='night')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -17,6 +17,7 @@
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></symbol>
 <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 4h18M5 4v15c2-3 2.500-9 2.500-15M19 4v15c-2-3-2.500-9-2.500-15"/></symbol><symbol id="i-drawn" viewBox="0 0 24 24"><path d="M3 4h18M5 4v16h14V4M8.500 4v16M12 4v16M15.500 4v16"/></symbol>
+<symbol id="i-arc" viewBox="0 0 24 24"><path d="M3 19h18M4.500 15.500a8 8 0 0 1 15 0"/><circle cx="16.500" cy="7" r="3" fill="currentColor"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1"/></symbol>
 </defs></svg>
 <header class="top"><a class="brand" href="#viewer">Geri<span> house</span></a>
@@ -29,7 +30,7 @@
  <div id="stage" tabindex="0" role="application" aria-label="3D model. Arrow keys or W A S D move, drag looks around.">
   <div id="wait"><p>Building the model…</p></div><div id="veil"></div>
   <div class="ov tl"><div id="mini" hidden></div></div>
-  <div class="ov tr"><button class="ic" id="night" aria-label="Night view" aria-pressed="false"><svg><use href="#i-moon"/></svg></button><button class="ic" id="drape" aria-label="Close curtains and blinds" aria-pressed="false"><svg><use href="#i-open"/></svg></button><button class="ic" id="full" aria-label="Full screen" aria-pressed="false"><svg><use href="#i-full"/></svg></button><button class="ic" id="opt" aria-label="View options" aria-expanded="false" aria-controls="opts"><svg><use href="#i-set"/></svg></button></div>
+  <div class="ov tr"><button class="ic" id="night" aria-label="Night view" aria-pressed="false"><svg><use href="#i-moon"/></svg></button><button class="ic" id="sunb" aria-label="Sun and shadows by date and hour" aria-pressed="false"><svg><use href="#i-arc"/></svg></button><button class="ic" id="drape" aria-label="Close curtains and blinds" aria-pressed="false"><svg><use href="#i-open"/></svg></button><button class="ic" id="full" aria-label="Full screen" aria-pressed="false"><svg><use href="#i-full"/></svg></button><button class="ic" id="opt" aria-label="View options" aria-expanded="false" aria-controls="opts"><svg><use href="#i-set"/></svg></button></div>
   <div class="opts" id="opts" hidden>
    <label id="wallrow">Wall height <output id="cutv">1.5 m</output><input type="range" id="cut" min="0.6" max="2.8" step="0.1" value="1.5"></label>
    <label class="chk" id="namesrow"><input type="checkbox" id="lab" checked> Room names</label>
@@ -41,6 +42,12 @@
   <button class="enter" id="enter" hidden></button><p class="tip" id="tip" role="status"></p>
  </div>
  <div class="dock" id="dock">
+  <div class="sunp" id="sunp" role="group" aria-label="Sun by date and hour" hidden>
+   <p class="sunr"><b id="sunt"></b><span id="suni"></span></p>
+   <div class="sund" id="sund"><button data-d="172">21 June</button><button data-d="233">21 Aug</button><button data-d="294">21 Oct</button><button data-d="355">21 Dec</button></div>
+   <label><span>Day</span><input type="range" id="sday" min="1" max="365" step="1" aria-label="Day of the year"></label>
+   <label class="sunh"><span>Hour</span><input type="range" id="shour" min="5" max="20" step="0.25" aria-label="Hour of the day"><button class="ic" id="splay" aria-label="Play the day" aria-pressed="false"><svg><use href="#i-play"/></svg></button></label>
+  </div>
   <p class="now" aria-live="polite"><b id="pname"></b><span id="pang"></span></p>
   <div class="tabs" id="tabs" role="group" aria-label="Floor"></div>
   <div class="step" id="step"><button class="ic" id="prev" aria-label="Previous angle"><svg><use href="#i-left"/></svg></button><span id="pcnt"></span><button class="ic" id="next" aria-label="Next angle"><svg><use href="#i-right"/></svg></button></div>
@@ -48,7 +55,7 @@
  </div>
 </section>
 
-<nav class="jump" aria-label="Page sections"><a href="#overview">Overview</a><a href="#plans">Plans</a><a href="#architecture">Architecture</a><a href="#costs">Costs</a><a href="#files">Files</a></nav>
+<nav class="jump" aria-label="Page sections"><a href="#overview">Overview</a><a href="#plans">Plans</a><a href="#sun">Sun</a><a href="#architecture">Architecture</a><a href="#costs">Costs</a><a href="#files">Files</a></nav>
 
 <section id="overview"><div class="head"><h1 id="vtitle"></h1><p id="vlead"></p></div>
  <div class="facts" id="facts"></div>
@@ -63,6 +70,9 @@
  <div class="key" id="key"><span class="l" hidden><i style="color:var(--l1)"></i>LED strip in the ceiling</span><span class="l" hidden><i style="color:var(--l2)"></i>LED strip low down or behind furniture</span><span class="l" hidden><i class="sq" style="background:var(--bg);border:2px solid var(--ink);border-radius:50%"></i>ceiling spot</span><span><i style="color:var(--tile)"></i>clear distance</span><span><i style="color:var(--pool)"></i>glass</span><span class="n"><i class="sq" style="background:var(--p5)"></i>walls added to the original</span><span class="n"><i style="color:var(--p5);border-top-style:dashed"></i>original walls left out</span><span class="n"><i style="color:var(--pool);border-top-style:dashed"></i>storage above</span><span class="n"><i class="sq" style="background:var(--p9)"></i>wood slats</span><span class="n"><i class="sq" style="background:var(--p10)"></i>mirror</span></div>
  <details class="more"><summary>Room schedule</summary><div class="tw" id="rooms"></div></details></section>
 
+<section id="sun"><div class="head"><h2>Sun and heat</h2><p id="slead"></p></div>
+ <div id="sunbox"></div></section>
+
 <section id="architecture"><div class="head"><h2>Architecture</h2><p>For the architect and engineers. This is a concept design. Sizes were estimated from photos of a similar villa, so treat every figure as a starting point.</p></div>
  <div id="arch"></div></section>
 
@@ -70,14 +80,14 @@
  <div id="cost"></div></section>
 
 <section id="files"><div class="head"><h2>Files</h2><p>The same design, ready to open in other programs.</p></div><ul class="files" id="dl"></ul>
- <h3>How far to trust it</h3><div class="feats"><div><b>Seen in photos</b><p>The two volumes, arches, window positions, open-plan layout, stair, kitchen, bedrooms, pool, outdoor kitchen and carport all come from photos of a villa used as reference.</p></div><div><b>Estimated</b><p>Every dimension. The overall size was set so the floors total the 217 m² and 29 m² in that villa's listing. Single rooms can be off by 0.3 to 0.5 m or more.</p></div><div><b>Assumed</b><p>The position on the plot, the direction it faces, and the garden around it. The site plan borrows its distances from the photos, not from a survey of the plot in Geri.</p></div></div></section>
+ <h3>How far to trust it</h3><div class="feats"><div><b>Seen in photos</b><p>The two volumes, arches, window positions, open-plan layout, stair, kitchen, bedrooms, pool, outdoor kitchen and carport all come from photos of a villa used as reference.</p></div><div><b>Estimated</b><p>Every dimension. The overall size was set so the floors total the 217 m² and 29 m² in that villa's listing. Single rooms can be off by 0.3 to 0.5 m or more.</p></div><div><b>Assumed</b><p>The garden and the ground level. The plot shape, the road side and north come from the land registry map. A surveyor must still measure the plot and its heights.</p></div></div></section>
 </main>
 <footer><p>Concept design for discussion. Not for construction or permits. An architect must draw measured plans for the real plot.</p></footer>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:20px">This page needs JavaScript to draw the model and plans.</p></noscript>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/Reflector.js"></script>
-<script src="js/house.js?v=9045a2dc"></script><script src="js/alt.js?v=9045a2dc"></script><script src="js/alt2.js?v=9045a2dc"></script><script src="js/alt3.js?v=9045a2dc"></script><script src="js/alt4.js?v=9045a2dc"></script><script src="js/styles.js?v=9045a2dc"></script><script src="js/villa-d.js?v=9045a2dc"></script><script src="js/villa-f.js?v=9045a2dc"></script><script src="js/villa-f2.js?v=9045a2dc"></script><script src="js/villa-f3.js?v=9045a2dc"></script><script src="js/villa-f4.js?v=9045a2dc"></script>
-<script src="js/villa-f5.js?v=9045a2dc"></script><script src="js/cost-data.js?v=9045a2dc"></script>
-<script src="js/details.js?v=9045a2dc"></script><script src="js/costs.js?v=9045a2dc"></script><script src="js/plans.js?v=9045a2dc"></script>
-<script src="js/lux.js?v=9045a2dc"></script><script src="js/villa-d-scene.js?v=9045a2dc"></script><script src="js/villa-f-scene.js?v=9045a2dc"></script><script src="js/styles-scene.js?v=9045a2dc"></script><script src="js/scene.js?v=9045a2dc"></script><script src="js/app.js?v=9045a2dc"></script>
+<script src="js/plot.js?v=dad561cb"></script><script src="js/house.js?v=dad561cb"></script><script src="js/alt.js?v=dad561cb"></script><script src="js/alt2.js?v=dad561cb"></script><script src="js/alt3.js?v=dad561cb"></script><script src="js/alt4.js?v=dad561cb"></script><script src="js/styles.js?v=dad561cb"></script><script src="js/villa-d.js?v=dad561cb"></script><script src="js/villa-f.js?v=dad561cb"></script><script src="js/villa-f2.js?v=dad561cb"></script><script src="js/villa-f3.js?v=dad561cb"></script><script src="js/villa-f4.js?v=dad561cb"></script>
+<script src="js/villa-f5.js?v=dad561cb"></script><script src="js/villa-cool.js?v=dad561cb"></script><script src="js/heat-data.js?v=dad561cb"></script><script src="js/cost-data.js?v=dad561cb"></script>
+<script src="js/details.js?v=dad561cb"></script><script src="js/costs.js?v=dad561cb"></script><script src="js/sun.js?v=dad561cb"></script><script src="js/plans.js?v=dad561cb"></script>
+<script src="js/lux.js?v=dad561cb"></script><script src="js/villa-d-scene.js?v=dad561cb"></script><script src="js/villa-f-scene.js?v=dad561cb"></script><script src="js/styles-scene.js?v=dad561cb"></script><script src="js/scene.js?v=dad561cb"></script><script src="js/app.js?v=dad561cb"></script>
 </body></html>
